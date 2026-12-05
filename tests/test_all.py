@@ -43,3 +43,12 @@ def test_residual_demos():
     ras.demo_bellcore_crt_fault()
     ras.demo_oaep_vs_pkcs1v15()
     ras.demo_ecdsa_malleability()
+
+
+def test_p384_hnp_32bit():
+    import p384_hnp_challenge as hnp
+    from cryptography.hazmat.primitives.asymmetric import ec
+    priv = ec.generate_private_key(ec.SECP384R1())
+    d = priv.private_numbers().private_value
+    sigs = hnp.generate_biased_signatures(priv, 20, 32)
+    assert hnp.solve_hnp(sigs, 32) == d
