@@ -36,3 +36,10 @@ def test_ctypes_kernels():
 def test_pca():
     proj, exp = pca.pca_fit_transform([[1.0, 2.0], [2.0, 4.0], [3.0, 6.0]], n_components=1)
     assert len(proj) == 3 and exp[0] > 0.99
+
+
+def test_residual_demos():
+    import residual_attacks_and_solutions as ras
+    ras.demo_bellcore_crt_fault()
+    ras.demo_oaep_vs_pkcs1v15()
+    ras.demo_ecdsa_malleability()
