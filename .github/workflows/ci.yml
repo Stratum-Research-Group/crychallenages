@@ -1,0 +1,26 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Build and run C++20 kernels
+        run: |
+          g++ -O3 -march=native -std=c++20 -fopenmp crypto_kernels.cpp -o crypto_kernels
+          ./crypto_kernels
+          g++ -O3 -march=native -std=c++20 -fopenmp -shared -fPIC crypto_kernels.cpp -o libcrypto_kernels.so
+          python3 kernels_ctypes.py
+      - name: Run Python challenges & demos
+        run: |
+          python3 pca_analysis.py
+          python3 exponential_bypass_methods.py
+          python3 residual_attacks_and_solutions.py
+          python3 rsa896_3k3_challenges.py

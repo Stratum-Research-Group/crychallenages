@@ -8,9 +8,12 @@
 4. **Tonelli-Shanks Modular Square Roots (`tonelli_shanks`):** Computes $x^2 \equiv n \pmod p$ for Quadratic Sieve / GNFS factor-base offsets.
 5. **RSA-CRT Decryption with Post-Sign Verification (`rsa_crt_decrypt_verified`):** Garner recombination guarded by `pow_mod64_ct(m, e, N) == ct % N` against Bellcore fault injection.
 6. **GF(2) Packed `uint64_t` Linear Algebra (`gf2_rank_packed`):** 64-bit word-packed Gaussian elimination over $\mathbb{F}_2$.
-7. **P-384 6-Limb Jacobian Point Representation (`JacobianP384`):** 144-byte `(X, Y, Z)` representation over `BigInt<6>`.
+7. **P-384 6-Limb Jacobian Point Representation (`JacobianP384`):** 144-byte `(X, Y, Z)` representation over `BigInt<6>` with `ec_dbl_p384_mont`.
+8. **CUDA Batch ModExp (`batch_modexp.cu`):** Warp/thread-parallel 64-bit constant-time `batch_pow_mod64_ct` kernel.
+9. **Python `ctypes` Bindings (`kernels_ctypes.py`):** Exposes `c_pow_mod64_ct`, `c_tonelli_shanks`, and `c_rsa_crt_decrypt_verified` via `libcrypto_kernels.so`.
 
 ## Build & Run
 ```bash
 g++ -O3 -march=native -std=c++20 -fopenmp crypto_kernels.cpp -o crypto_kernels && ./crypto_kernels
+g++ -O3 -march=native -std=c++20 -fopenmp -shared -fPIC crypto_kernels.cpp -o libcrypto_kernels.so && python3 kernels_ctypes.py
 ```
