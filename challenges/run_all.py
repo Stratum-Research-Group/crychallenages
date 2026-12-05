@@ -7,7 +7,10 @@ from pathlib import Path
 
 CHALLENGES = [
     "challenges/c1_c2a_verify.py",
+    "challenges/c2b_factoring_ladder.py",
+    "challenges/c4_wiener_sweep.py",
     "challenges/c6_ecdsa_nonce_reuse.py",
+    "challenges/c7_c11_status.py",
     "challenges/c8_hastad_broadcast.py",
     "challenges/c9_crt_fault.py",
     "challenges/c12_shor_and_resources.py",
