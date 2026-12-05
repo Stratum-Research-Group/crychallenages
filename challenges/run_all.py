@@ -15,6 +15,7 @@ CHALLENGES = [
     ("python3", "challenges/c8_hastad_broadcast.py"),
     ("python3", "challenges/c9_crt_fault.py"),
     ("python3", "challenges/c12_shor_and_resources.py"),
+    ("python3", "challenges/c13_pqc_acvp.py"),
 ]
 
 

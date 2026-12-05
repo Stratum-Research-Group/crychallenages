@@ -71,3 +71,9 @@ def test_proper_challenges_smoke():
     import challenges.c2b_factoring_ladder as c2b
     assert c1.verify_rsa("C1", c1.RSA_896_N, c1.RSA_896_P, c1.RSA_896_Q, 896)["status"] == "PASS"
     assert c2b.pollard_rho_brent(131071 * 131101, seed=42) in (131071, 131101)
+
+
+def test_pqc_acvp():
+    import challenges.c13_pqc_acvp as c13
+    c13.check_ml_kem()
+    c13.check_ml_dsa()
