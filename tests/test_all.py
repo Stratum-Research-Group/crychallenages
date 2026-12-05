@@ -46,12 +46,14 @@ def test_residual_demos():
 
 
 def test_p384_hnp_32bit():
+    import random
     import p384_hnp_challenge as hnp
     from cryptography.hazmat.primitives.asymmetric import ec
-    priv = ec.generate_private_key(ec.SECP384R1())
-    d = priv.private_numbers().private_value
-    sigs = hnp.generate_biased_signatures(priv, 20, 32)
-    assert hnp.solve_hnp(sigs, 32) == d
+    for s in (1001, 1002):
+        d = random.Random(s).randrange(1, hnp.P384_N)
+        priv = ec.derive_private_key(d, ec.SECP384R1())
+        sigs = hnp.generate_biased_signatures(priv, 20, 32)
+        assert hnp.solve_hnp(sigs, 32) == d
 
 
 def test_p384_hnp_24bit():

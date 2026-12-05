@@ -157,12 +157,17 @@ def main():
 
     print(f"\nSummary (32-bit bias): {successes}/{trials} trials recovered exact 384-bit private key.")
 
-    print("\n=== Smaller-Bias Case (24-bit MSB zeros, m=22 sigs) ===")
-    priv_24 = ec.derive_private_key(random.Random(2026).randrange(1, P384_N), ec.SECP384R1())
-    d_24 = priv_24.private_numbers().private_value
-    sigs_24 = generate_biased_signatures(priv_24, 22, 24)
-    ok_24 = solve_hnp(sigs_24, 24) == d_24
-    print(f"  24-bit bias, m=22 sigs: {'RECOVERED' if ok_24 else 'FAILED'}")
+    print("\n=== Smaller-Bias Cases (24-bit & 16-bit MSB zeros) ===")
+    for s in (2026, 2027):
+        priv_24 = ec.derive_private_key(random.Random(s).randrange(1, P384_N), ec.SECP384R1())
+        d_24 = priv_24.private_numbers().private_value
+        ok_24 = solve_hnp(generate_biased_signatures(priv_24, 22, 24), 24) == d_24
+        print(f"  24-bit bias (seed={s}, m=22): {'RECOVERED' if ok_24 else 'FAILED'}")
+
+    priv_16 = ec.derive_private_key(random.Random(3030).randrange(1, P384_N), ec.SECP384R1())
+    d_16 = priv_16.private_numbers().private_value
+    ok_16 = solve_hnp(generate_biased_signatures(priv_16, 28, 16), 16) == d_16
+    print(f"  16-bit bias (seed=3030, m=28): {'RECOVERED' if ok_16 else 'FAILED'}")
 
 
 if __name__ == "__main__":
