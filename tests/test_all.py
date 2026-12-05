@@ -52,3 +52,13 @@ def test_p384_hnp_32bit():
     d = priv.private_numbers().private_value
     sigs = hnp.generate_biased_signatures(priv, 20, 32)
     assert hnp.solve_hnp(sigs, 32) == d
+
+
+def test_p384_hnp_24bit():
+    import random
+    import p384_hnp_challenge as hnp
+    from cryptography.hazmat.primitives.asymmetric import ec
+    d = random.Random(2026).randrange(1, hnp.P384_N)
+    priv = ec.derive_private_key(d, ec.SECP384R1())
+    sigs = hnp.generate_biased_signatures(priv, 22, 24)
+    assert hnp.solve_hnp(sigs, 24) == d
