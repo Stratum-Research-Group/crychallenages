@@ -73,6 +73,7 @@ python3 challenges/run_all.py
 | `C13` | `c13_pqc_acvp.py` | FIPS 203 ML-KEM & FIPS 204 ML-DSA ACVP vector checks |
 | `C14` | `c14_common_modulus.py` | RSA common-modulus Extended GCD (`200/200`) |
 | `C15` | `c15_pohlig_hellman.py` | Pohlig-Hellman + BSGS discrete log on smooth-order group (`50/50`) |
+| `C16` | `c16_invalid_curve_ecdh.py` | Invalid-curve ECDH attack (`10/10`) + validating-server control |
 | `C17` | `c17_aes_gcm_nonce_reuse.py` | AES-GCM nonce-reuse GHASH key $H$ recovery & tag forgery |
 | `C18` | `c18_cbc_padding_oracle.py` | AES-CBC PKCS#7 padding oracle (`10/10`) |
 | `C19` | `c19_fermat_close_primes.py` | Fermat close-prime 2048-bit RSA factoring (`10/10`) |
@@ -80,6 +81,7 @@ python3 challenges/run_all.py
 | `C21` | `c21_mt19937_clone.py` | MT19937 state cloning (`100/100` future outputs predicted) |
 | `C22` | `c22_hash_length_extension.py` | SHA-256 length-extension forgery (`20/20`) + HMAC control |
 | `C23` | `c23_e3_sig_forgery.py` | Bleichenbacher $e=3$ signature forgery (`20/20` lax, `0/20` strict) |
+| `C24` | `c24_lwe_bkz_ladder.py` | LWE primal uSVP `fpylll` BKZ-20 ladder (`n=20, 30, 40`) + noise control |
 
 ## Documentation & Metadata
 - [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks
