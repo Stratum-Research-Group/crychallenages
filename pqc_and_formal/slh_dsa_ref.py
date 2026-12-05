@@ -7,7 +7,7 @@ instantiations, and the final parameter sets (Table 2 - note the final FORS
 parameters differ from the SPHINCS+ submission: 128s is a=12, k=14, etc.).
 
 Byte-exact validated against the NIST ACVP server vectors by
-test_standards_extended_acvp.py. Reference code: clarity over speed; not
+FIPS 205 ACVP test vectors. Reference code: clarity over speed; not
 constant-time.
 """
 import hashlib, hmac as _hmac

@@ -53,3 +53,8 @@ python3 challenges/run_all.py
 | `C2B`, `C3`, `C4`, `C5`, `C6`, `C7`, `C8`, `C9`, `C10`, `C12` | Seeded local challenges | Reproducible local keys/faults/oracles; see [RESULTS.md](RESULTS.md) |
 | `C13` (ML-KEM / ML-DSA) | ACVP vector length check | Checks `ek/dk/pk/sk` byte lengths & `tcId` against `a/` |
 | `C11` (ASCAD) | Real-trace first-order CPA | Runs on `data/ASCAD.h5` (`h5py` + `numpy`); masked traces stay near random rank |
+
+## Documentation & Metadata
+- [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks
+- [P384_HNP_WEAKNESS.md](P384_HNP_WEAKNESS.md), [RSA_896_3K3_WEAKNESS.md](RSA_896_3K3_WEAKNESS.md), [RESIDUAL_ATTACKS_AND_SOLUTIONS.md](RESIDUAL_ATTACKS_AND_SOLUTIONS.md), [BYPASSING_EXPONENTIAL_SEARCH.md](BYPASSING_EXPONENTIAL_SEARCH.md)
+- [CHANGELOG.md](CHANGELOG.md) | [SECURITY.md](SECURITY.md) | [CONTRIBUTING.md](CONTRIBUTING.md) | [CITATION.cff](CITATION.cff)

@@ -2,7 +2,7 @@
 sec 7.3 (decapsulation input check). Pure Python, no dependencies.
 
 Validated against the NIST ACVP ML-KEM-encapDecap-FIPS203 key-check groups
-(encapsulationKeyCheck / decapsulationKeyCheck) by test_standards_extended_acvp.py.
+(encapsulationKeyCheck / decapsulationKeyCheck).
 """
 import hashlib
 
