@@ -79,9 +79,8 @@ def main():
         p_meta = f["Profiling_traces/metadata"][:10000]
         p_pts = p_meta["plaintext"][:, 2]
         p_keys = p_meta["key"][:, 2]
-        p_masks = p_meta["masks"][:, 2] if "masks" in p_meta.dtype.names else np.zeros(len(p_pts), dtype=np.uint8)
-        # Target S-box output masked/unmasked
-        y_prof = AES_SBOX[p_pts ^ p_keys] ^ p_masks
+        # Target unmasked S-box output so profiling and attack labels match
+        y_prof = AES_SBOX[p_pts ^ p_keys]
 
     # PCA projection (top 10 components) on profiling traces
     mean_p = p_tr.mean(axis=0, keepdims=True)

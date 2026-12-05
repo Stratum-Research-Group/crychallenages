@@ -21,7 +21,7 @@ def test_fraction(frac, trials=10):
         R = PolynomialRing(Zmod(N), names=('x',))
         x = R.gen()
         f = p_high + x
-        roots = f.small_roots(X=1 << unknown_bits, beta=0.45, epsilon=0.02)
+        roots = f.small_roots(X=1 << unknown_bits, beta=0.5, epsilon=0.02)
         if roots and N % (p_high + ZZ(roots[0])) == 0:
             ok += 1
     ms = (time.time() - t0) * 1000
