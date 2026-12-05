@@ -57,6 +57,9 @@ def check_ml_dsa():
 
 
 def main():
+    if not (A_DIR / "ML-KEM-keyGen-FIPS203.prompt.json").exists():
+        print("C13 PQC ACVP: skipped (a/ ACVP vectors not present)")
+        return
     check_ml_kem()
     check_ml_dsa()
 

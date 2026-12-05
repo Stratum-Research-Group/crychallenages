@@ -15,7 +15,7 @@ Run all proper challenges (`C1`–`C13`) and regenerate [RESULTS.md](RESULTS.md)
 python3 challenges/run_all.py
 ```
 
-- **Challenges (`challenges/`):** `C1` (RSA-896), `C2A` (RSA-250), `C2B` (Factoring Ladder), `C3` (Batch GCD), `C4` (Wiener Sweep), `C5` (`fpylll` HNP Grid), `C6` (ECDSA Nonce Reuse), `C7` (SageMath Coppersmith), `C8` (Hastad $e=3$), `C9` (Bellcore CRT Fault), `C10` (Bleichenbacher), `C11` (ASCAD loader), `C12` (Shor Sim), `C13` (ML-KEM / ML-DSA ACVP).
+- **Challenges (`challenges/`):** `run_all.py` runs `C1`, `C2A`, `C2B`, `C4`, `C5`, `C6`, `C7` (if `sage` installed), `C8`, `C9`, `C12`, and `C13` (if `a/` vectors present). `C3`, `C10`, and `C11` are standalone scripts.
 
 ## Scripts & Kernels
 - **P-384 ECDSA HNP (Biased Nonce) Demo:** `python3 p384_hnp_challenge.py` — see [P384_HNP_WEAKNESS.md](P384_HNP_WEAKNESS.md)

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run all proper challenges and write RESULTS.md from their observed output."""
 
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -22,6 +23,11 @@ CHALLENGES = [
 def main():
     rows = []
     for runner, script in CHALLENGES:
+        if runner == "sage" and shutil.which("sage") is None:
+            line = f"{script}: skipped (sage not installed)"
+            rows.append((script, line))
+            print(line)
+            continue
         proc = subprocess.run([runner, script], capture_output=True, text=True, check=True)
         for line in proc.stdout.strip().splitlines():
             rows.append((script, line))
