@@ -84,3 +84,20 @@ def test_pqc_acvp():
 def test_c11_ascad_smoke():
     import challenges.c11_ascad_pca as c11
     c11.main()
+
+
+def test_c14_to_c23_smoke():
+    import challenges.c14_common_modulus as c14
+    import challenges.c15_pohlig_hellman as c15
+    import challenges.c16_invalid_curve_ecdh as c16
+    import challenges.c17_aes_gcm_nonce_reuse as c17
+    import challenges.c21_mt19937_clone as c21
+    import challenges.c22_hash_length_extension as c22
+    import challenges.c23_e3_sig_forgery as c23
+    c14.main()
+    c15.main()
+    c16.main()
+    c17.main()
+    c21.main()
+    c22.main()
+    c23.main()

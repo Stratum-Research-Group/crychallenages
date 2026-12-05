@@ -22,6 +22,7 @@ CHALLENGES = [
     ("python3", "challenges/c13_pqc_acvp.py"),
     ("python3", "challenges/c14_common_modulus.py"),
     ("python3", "challenges/c15_pohlig_hellman.py"),
+    ("python3", "challenges/c16_invalid_curve_ecdh.py"),
     ("python3", "challenges/c17_aes_gcm_nonce_reuse.py"),
     ("python3", "challenges/c18_cbc_padding_oracle.py"),
     ("python3", "challenges/c19_fermat_close_primes.py"),
@@ -29,6 +30,7 @@ CHALLENGES = [
     ("python3", "challenges/c21_mt19937_clone.py"),
     ("python3", "challenges/c22_hash_length_extension.py"),
     ("python3", "challenges/c23_e3_sig_forgery.py"),
+    ("python3", "challenges/c24_lwe_bkz_ladder.py"),
 ]
 
 
@@ -37,7 +39,7 @@ def main():
     rows = []
     failed = False
     for runner, script in CHALLENGES:
-        if fast and ("c5_" in script or "c7_" in script or "c3_" in script or "c10_" in script):
+        if fast and any(k in script for k in ("c5_", "c7_", "c3_", "c10_", "c24_")):
             rows.append((script, f"[SKIP] {script}: skipped in --fast mode"))
             continue
         if runner == "sage" and shutil.which("sage") is None:
