@@ -30,12 +30,21 @@ def wiener_attack(e: int, n: int) -> int | None:
     return None
 
 
+def _next_prime(x: int) -> int:
+    x |= 1
+    while True:
+        if all(x % p != 0 for p in (3, 5, 7, 11, 13, 17, 19, 23, 29, 31)):
+            if pow(2, x - 1, x) == 1 and pow(3, x - 1, x) == 1 and pow(5, x - 1, x) == 1:
+                return x
+        x += 2
+
+
 def main():
-    key = rsa.generate_private_key(public_exponent=65537, key_size=1024)
-    priv = key.private_numbers()
-    n = key.public_key().public_numbers().n
-    phi = (priv.p - 1) * (priv.q - 1)
     rng = random.Random(2026)
+    p = _next_prime(rng.getrandbits(512) | (1 << 511) | 1)
+    q = _next_prime(rng.getrandbits(512) | (1 << 511) | 1)
+    n = p * q
+    phi = (p - 1) * (q - 1)
 
     for delta in (0.20, 0.25, 0.28, 0.30, 0.33, 0.40):
         bits = int(n.bit_length() * delta)
