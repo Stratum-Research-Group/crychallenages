@@ -6,8 +6,12 @@ parameter sets, key/ciphertext/signature byte-length invariants, and test counts
 """
 
 import json
+import sys
 import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pqc_and_formal"))
+import mlkem_keycheck  # noqa: E402
 
 A_DIR = Path(__file__).resolve().parent.parent / "a"
 
@@ -33,8 +37,11 @@ def check_ml_kem():
         ek_len, dk_len, _ = ML_KEM_SIZES[pg["parameterSet"]]
         for pt, et in zip(pg["tests"], eg["tests"]):
             assert pt["tcId"] == et["tcId"]
-            assert len(bytes.fromhex(et["ek"])) == ek_len
-            assert len(bytes.fromhex(et["dk"])) == dk_len
+            ek = bytes.fromhex(et["ek"])
+            dk = bytes.fromhex(et["dk"])
+            assert len(ek) == ek_len and len(dk) == dk_len
+            if hasattr(mlkem_keycheck, "encapsulation_key_check"):
+                assert mlkem_keycheck.encapsulation_key_check(pg["parameterSet"], ek)
             count += 1
     ms = (time.perf_counter() - t0) * 1000
     print(f"C13 ML-KEM (FIPS 203 keyGen ACVP): {count}/{count} vector lengths checked ({ms:.1f} ms)")

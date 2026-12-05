@@ -64,6 +64,15 @@ def main():
         rk = cpa_key_rank(traces[:n_tr], pts[:n_tr], true_key)
         print(f"C11 ASCAD CPA (traces={n_tr:4d}, byte=2): key_rank={rk}/256")
 
+    # Second-order centered-product CPA on top-variance samples
+    var_idx = np.argsort(-np.var(traces, axis=0))[:24]
+    sub = traces[:, var_idx]
+    sub_c = sub - sub.mean(axis=0, keepdims=True)
+    prod = (sub_c[:, :, None] * sub_c[:, None, :]).reshape(len(traces), -1)
+    for n_tr in (500, 1000, 2000):
+        rk2 = cpa_key_rank(prod[:n_tr], pts[:n_tr], true_key)
+        print(f"C11 ASCAD 2nd-Order CPA (traces={n_tr:4d}, byte=2): key_rank={rk2}/256")
+
 
 if __name__ == "__main__":
     main()
