@@ -22,9 +22,13 @@ CHALLENGES = [
 
 
 def main():
+    fast = "--fast" in sys.argv
     rows = []
     failed = False
     for runner, script in CHALLENGES:
+        if fast and ("c5_" in script or "c7_" in script):
+            rows.append((script, f"[SKIP] {script}: skipped in --fast mode"))
+            continue
         if runner == "sage" and shutil.which("sage") is None:
             line = f"[SKIP] {script}: sage not installed"
             rows.append((script, line))
