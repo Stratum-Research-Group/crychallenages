@@ -155,6 +155,14 @@ def main():
 
     print(f"\nSummary: {successes}/{trials} trials recovered exact 384-bit private key.")
 
+    print("\n=== Break-Even Signature Sweep (32-bit MSB bias) ===")
+    priv_sweep = ec.generate_private_key(ec.SECP384R1())
+    d_sweep = priv_sweep.private_numbers().private_value
+    for m in (10, 14, 18):
+        sigs_m = generate_biased_signatures(priv_sweep, m, 32)
+        ok_m = solve_hnp(sigs_m, 32) == d_sweep
+        print(f"  m={m:2d} sigs: {'RECOVERED' if ok_m else 'FAILED'}")
+
 
 if __name__ == "__main__":
     main()

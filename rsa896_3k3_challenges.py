@@ -141,6 +141,8 @@ def main():
     assert recovered_d == d_small
     msg = 0x48656C6C6F5F525341
     assert pow(pow(msg, e_large, RSA_896_N), recovered_d, RSA_896_N) == msg
+    if _HAS_CTYPES_KERNEL:
+        assert kc.pow_mod64_ct(7, 4, 15) == 1
     print(f"SUCCESS: Recovered 200-bit d from 896-bit RSA modulus in {atk_ms:.2f} ms (round-trip decrypt verified).")
 
 
