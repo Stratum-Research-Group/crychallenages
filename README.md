@@ -34,3 +34,11 @@ python3 challenges/run_all.py
 | `p384_hnp_challenge.py` | 22x22 Decimal-GSO LLL (32-bit MSB bias) | `~80–95 s per recovery` |
 | `rsa896_3k3_challenges.py` | RSA-3072 keygen / shared-prime `gcd` / Wiener | `5–110+ s (random)` / `0.0145 ms` / `0.12 ms` |
 | `exponential_bypass_methods.py` | Shor QFT (`N=15`) / Smooth-Relation Sieve (35-bit) | `3.27 ms` / `49.68 ms` |
+
+## Claims vs. Evidence
+| Item | Claim | Evidence / Scope |
+| :--- | :--- | :--- |
+| `C1` (RSA-896), `C2A` (RSA-250) | Published factor verification | Checks `p*q == N` + 40-round Miller-Rabin (not a factoring run) |
+| `C2B`, `C3`, `C4`, `C5`, `C6`, `C7`, `C8`, `C9`, `C10`, `C12` | Seeded local challenges | Reproducible local keys/faults/oracles; see [RESULTS.md](RESULTS.md) |
+| `C13` (ML-KEM / ML-DSA) | ACVP vector length check | Checks `ek/dk/pk/sk` byte lengths & `tcId` against `a/` |
+| `C11` (ASCAD) | Real-trace loader | `h5py` loader ready; `not run` without `ASCAD.h5` |

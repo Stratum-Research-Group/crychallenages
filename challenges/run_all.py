@@ -24,14 +24,20 @@ def main():
     rows = []
     for runner, script in CHALLENGES:
         if runner == "sage" and shutil.which("sage") is None:
-            line = f"{script}: skipped (sage not installed)"
+            line = f"[SKIP] {script}: sage not installed"
             rows.append((script, line))
             print(line)
             continue
-        proc = subprocess.run([runner, script], capture_output=True, text=True, check=True)
-        for line in proc.stdout.strip().splitlines():
-            rows.append((script, line))
-            print(line)
+        try:
+            proc = subprocess.run([runner, script], capture_output=True, text=True, check=True)
+            for line in proc.stdout.strip().splitlines():
+                status = "SKIP" if "skipped" in line.lower() else "PASS"
+                rows.append((script, f"[{status}] {line}"))
+                print(line)
+        except subprocess.CalledProcessError as exc:
+            err = (exc.stderr or exc.stdout or str(exc)).strip().splitlines()[-1:] or ["error"]
+            rows.append((script, f"[FAIL] {err[0]}"))
+            print(f"[FAIL] {script}: {err[0]}")
 
     md = [
         "# Proper Challenges Results",
