@@ -79,3 +79,8 @@ def test_pqc_acvp():
         return
     c13.check_ml_kem()
     c13.check_ml_dsa()
+
+
+def test_c11_ascad_smoke():
+    import challenges.c11_ascad_pca as c11
+    c11.main()

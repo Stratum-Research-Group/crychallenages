@@ -16,6 +16,7 @@ CHALLENGES = [
     ("sage", "challenges/c7_coppersmith.sage"),
     ("python3", "challenges/c8_hastad_broadcast.py"),
     ("python3", "challenges/c9_crt_fault.py"),
+    ("python3", "challenges/c10_bleichenbacher.py"),
     ("python3", "challenges/c11_ascad_pca.py"),
     ("python3", "challenges/c12_shor_and_resources.py"),
     ("python3", "challenges/c13_pqc_acvp.py"),
@@ -27,7 +28,7 @@ def main():
     rows = []
     failed = False
     for runner, script in CHALLENGES:
-        if fast and ("c5_" in script or "c7_" in script or "c3_" in script):
+        if fast and ("c5_" in script or "c7_" in script or "c3_" in script or "c10_" in script):
             rows.append((script, f"[SKIP] {script}: skipped in --fast mode"))
             continue
         if runner == "sage" and shutil.which("sage") is None:

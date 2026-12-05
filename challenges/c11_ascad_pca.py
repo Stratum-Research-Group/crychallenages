@@ -73,6 +73,40 @@ def main():
         rk2 = cpa_key_rank(prod[:n_tr], pts[:n_tr], true_key)
         print(f"C11 ASCAD 2nd-Order CPA (traces={n_tr:4d}, byte=2): key_rank={rk2}/256")
 
+    # Profiling-set PCA + 256-class Gaussian Template Attack
+    with h5py.File(path, "r") as f:
+        p_tr = f["Profiling_traces/traces"][:10000].astype(np.float64)
+        p_meta = f["Profiling_traces/metadata"][:10000]
+        p_pts = p_meta["plaintext"][:, 2]
+        p_keys = p_meta["key"][:, 2]
+        p_masks = p_meta["masks"][:, 2] if "masks" in p_meta.dtype.names else np.zeros(len(p_pts), dtype=np.uint8)
+        # Target S-box output masked/unmasked
+        y_prof = AES_SBOX[p_pts ^ p_keys] ^ p_masks
+
+    # PCA projection (top 10 components) on profiling traces
+    mean_p = p_tr.mean(axis=0, keepdims=True)
+    _, _, vt = np.linalg.svd(p_tr[:2000] - mean_p, full_matrices=False)
+    proj_mat = vt[:10].T
+    Zp = (p_tr - mean_p) @ proj_mat
+    Za = (traces - mean_p) @ proj_mat
+
+    # Build 256 class means
+    class_means = np.zeros((256, 10), dtype=np.float64)
+    for v in range(256):
+        idx = y_prof == v
+        if np.any(idx):
+            class_means[v] = Zp[idx].mean(axis=0)
+
+    # Evaluate template log-likelihood on Attack_traces
+    for n_tr in (500, 1000, 2000):
+        scores = np.zeros(256, dtype=np.float64)
+        for k in range(256):
+            y_att = AES_SBOX[pts[:n_tr] ^ k]
+            diff = Za[:n_tr] - class_means[y_att]
+            scores[k] = -np.sum(diff * diff)
+        rk_t = int(np.where(np.argsort(-scores) == true_key)[0][0]) + 1
+        print(f"C11 ASCAD PCA-Template (traces={n_tr:4d}, byte=2): key_rank={rk_t}/256")
+
 
 if __name__ == "__main__":
     main()
