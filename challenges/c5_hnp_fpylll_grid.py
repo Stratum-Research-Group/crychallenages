@@ -8,7 +8,7 @@ import hashlib
 import random
 import time
 from cryptography.hazmat.primitives.asymmetric import ec
-from fpylll import IntegerMatrix, LLL
+from fpylll import BKZ, IntegerMatrix, LLL
 
 CURVES = {
     "P-256": (ec.SECP256R1(), 256, 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551),
@@ -29,6 +29,8 @@ def solve_hnp_fpylll(sigs: list[tuple[int, int, int]], bits: int, n: int, bias_b
     L[m, m] = 1
     L[m + 1, m + 1] = 1 << bits
     LLL.reduction(L)
+    if bits == 384 and 0 < bias_bits <= 8:
+        BKZ.reduction(L, BKZ.Param(block_size=20))
     target = 1 << bits
     for row in L:
         if abs(row[m + 1]) == target:

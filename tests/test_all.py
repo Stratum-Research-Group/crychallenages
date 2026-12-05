@@ -64,3 +64,10 @@ def test_p384_hnp_24bit():
     priv = ec.derive_private_key(d, ec.SECP384R1())
     sigs = hnp.generate_biased_signatures(priv, 22, 24)
     assert hnp.solve_hnp(sigs, 24) == d
+
+
+def test_proper_challenges_smoke():
+    import challenges.c1_c2a_verify as c1
+    import challenges.c2b_factoring_ladder as c2b
+    assert c1.verify_rsa("C1", c1.RSA_896_N, c1.RSA_896_P, c1.RSA_896_Q, 896)["status"] == "PASS"
+    assert c2b.pollard_rho_brent(131071 * 131101, seed=42) in (131071, 131101)

@@ -9,6 +9,12 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## Proper Challenges Suite
+Run all proper challenges (`C1`–`C12`) and regenerate [RESULTS.md](RESULTS.md):
+```bash
+python3 challenges/run_all.py
+```
+
 ## Scripts & Kernels
 - **P-384 ECDSA HNP (Biased Nonce) Demo:** `python3 p384_hnp_challenge.py` — see [P384_HNP_WEAKNESS.md](P384_HNP_WEAKNESS.md)
 - **RSA-896 & RSA-3072 Demos:** `python3 rsa896_3k3_challenges.py` — see [RSA_896_3K3_WEAKNESS.md](RSA_896_3K3_WEAKNESS.md)
