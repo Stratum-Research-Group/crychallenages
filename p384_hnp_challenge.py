@@ -137,31 +137,32 @@ def solve_hnp(sigs: list[tuple[int, int, int]], bias_bits: int) -> int | None:
 
 
 def main():
+    import random
     bias_bits = 32
     num_sigs = 20
-    trials = 3
+    trials = 5
     successes = 0
 
-    print(f"=== NIST P-384 ECDSA HNP Challenge (bias = {bias_bits} MSB zeros, {num_sigs} sigs, {trials} trials) ===")
+    print(f"=== NIST P-384 ECDSA HNP (bias = {bias_bits} MSB zeros, {num_sigs} sigs, {trials} seeded trials) ===")
     for t in range(1, trials + 1):
-        priv_key = ec.generate_private_key(ec.SECP384R1())
-        true_d = priv_key.private_numbers().private_value
+        rng = random.Random(1000 + t)
+        true_d = rng.randrange(1, P384_N)
+        priv_key = ec.derive_private_key(true_d, ec.SECP384R1())
         sigs = generate_biased_signatures(priv_key, num_sigs, bias_bits)
         recovered_d = solve_hnp(sigs, bias_bits)
         ok = recovered_d == true_d
         if ok:
             successes += 1
-        print(f"Trial {t}/{trials}: {'SUCCESS' if ok else 'FAILED'} (d=0x{true_d:096x})")
+        print(f"Trial {t}/{trials} (seed={1000+t}): {'SUCCESS' if ok else 'FAILED'}")
 
-    print(f"\nSummary: {successes}/{trials} trials recovered exact 384-bit private key.")
+    print(f"\nSummary (32-bit bias): {successes}/{trials} trials recovered exact 384-bit private key.")
 
-    print("\n=== Break-Even Signature Sweep (32-bit MSB bias) ===")
-    priv_sweep = ec.generate_private_key(ec.SECP384R1())
-    d_sweep = priv_sweep.private_numbers().private_value
-    for m in (10, 14, 18):
-        sigs_m = generate_biased_signatures(priv_sweep, m, 32)
-        ok_m = solve_hnp(sigs_m, 32) == d_sweep
-        print(f"  m={m:2d} sigs: {'RECOVERED' if ok_m else 'FAILED'}")
+    print("\n=== Smaller-Bias Case (24-bit MSB zeros, m=22 sigs) ===")
+    priv_24 = ec.derive_private_key(random.Random(2026).randrange(1, P384_N), ec.SECP384R1())
+    d_24 = priv_24.private_numbers().private_value
+    sigs_24 = generate_biased_signatures(priv_24, 22, 24)
+    ok_24 = solve_hnp(sigs_24, 24) == d_24
+    print(f"  24-bit bias, m=22 sigs: {'RECOVERED' if ok_24 else 'FAILED'}")
 
 
 if __name__ == "__main__":
