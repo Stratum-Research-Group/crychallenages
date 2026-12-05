@@ -8,7 +8,11 @@ import hashlib
 import random
 import time
 from cryptography.hazmat.primitives.asymmetric import ec
-from fpylll import BKZ, IntegerMatrix, LLL
+try:
+    from fpylll import BKZ, IntegerMatrix, LLL
+    _HAS_FPYLLL = True
+except ImportError:
+    _HAS_FPYLLL = False
 
 CURVES = {
     "P-256": (ec.SECP256R1(), 256, 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551),
@@ -64,6 +68,9 @@ def run_cell(name: str, curve, bits: int, n: int, b: int, m: int, trials: int = 
 
 
 def main():
+    if not _HAS_FPYLLL:
+        print("C5 HNP Grid: skipped (fpylll not installed)")
+        return
     for name, (curve, bits, n) in CURVES.items():
         for b, m in [(32, 14), (24, 20), (16, 30), (12, 40), (8, 60), (0, 50)]:
             run_cell(name, curve, bits, n, b, m, trials=10)

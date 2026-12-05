@@ -25,3 +25,10 @@ jobs:
           python3 exponential_bypass_methods.py
           python3 residual_attacks_and_solutions.py
           python3 rsa896_3k3_challenges.py
+          python3 challenges/c1_c2a_verify.py
+          python3 challenges/c2b_factoring_ladder.py
+          python3 challenges/c4_wiener_sweep.py
+          python3 challenges/c6_ecdsa_nonce_reuse.py
+          python3 challenges/c8_hastad_broadcast.py
+          python3 challenges/c9_crt_fault.py
+          python3 challenges/c12_shor_and_resources.py

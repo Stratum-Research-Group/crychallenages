@@ -37,7 +37,7 @@ def check_ml_kem():
             assert len(bytes.fromhex(et["dk"])) == dk_len
             count += 1
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C13 ML-KEM (FIPS 203 keyGen ACVP): {count}/{count} vectors verified ({ms:.1f} ms)")
+    print(f"C13 ML-KEM (FIPS 203 keyGen ACVP): {count}/{count} vector lengths checked ({ms:.1f} ms)")
 
 
 def check_ml_dsa():
@@ -53,7 +53,7 @@ def check_ml_dsa():
             assert len(bytes.fromhex(et["sk"])) == sk_len
             count += 1
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C13 ML-DSA (FIPS 204 keyGen ACVP): {count}/{count} vectors verified ({ms:.1f} ms)")
+    print(f"C13 ML-DSA (FIPS 204 keyGen ACVP): {count}/{count} vector lengths checked ({ms:.1f} ms)")
 
 
 def main():
