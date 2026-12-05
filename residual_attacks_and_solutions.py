@@ -18,7 +18,7 @@ P384_N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC7634D81F4372DDF581A0
 
 
 def demo_bellcore_crt_fault():
-    print("=== 1. RSA-3072 CRT Fault Injection (Bellcore Attack) ===")
+    print("=== 1. RSA-3072 CRT Fault Injection (Simulated Bellcore Demo) ===")
     key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
     priv = key.private_numbers()
     pub = key.public_key().public_numbers()
@@ -46,7 +46,7 @@ def demo_bellcore_crt_fault():
 
 
 def demo_oaep_vs_pkcs1v15():
-    print("\n=== 2. RSA-OAEP Padding-Oracle Mitigation ===")
+    print("\n=== 2. RSA-OAEP Tampered-Ciphertext Rejection Demo ===")
     key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
     pub = key.public_key()
     pt = b"Secret session key"
@@ -76,7 +76,7 @@ def demo_oaep_vs_pkcs1v15():
 
 
 def demo_ecdsa_malleability():
-    print("\n=== 3. P-384 ECDSA Malleability & Low-s Canonicalization ===")
+    print("\n=== 3. P-384 ECDSA Low-s Canonicalization ===")
     key = ec.generate_private_key(ec.SECP384R1())
     d = key.private_numbers().private_value
     msg = b"Canonical signature test"
@@ -91,8 +91,8 @@ def demo_ecdsa_malleability():
     # Solution: enforce low-s (s <= n // 2)
     s_canon = min(s, s_malleable)
     assert s_canon <= P384_N // 2
-    print(f"ATTACK: Malleable pair (s, n-s) both valid; high-s > n/2.")
-    print(f"SOLUTION: Low-s canonicalization enforced (s <= n // 2).")
+    print("INFO: Malleable pair (s, n-s) both valid; high-s > n/2.")
+    print("CANONICALIZATION: Low-s enforced (s <= n // 2).")
 
 
 def main():

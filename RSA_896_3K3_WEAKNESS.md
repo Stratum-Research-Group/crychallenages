@@ -2,11 +2,11 @@
 
 ## 1. Overview & Results
 
-In [rsa896_3k3_challenges.py](file:///home/akarta/Projects/0.WiP/other/rsa896_3k3_challenges.py), we verified and demonstrated three RSA scenarios:
+In [rsa896_3k3_challenges.py](rsa896_3k3_challenges.py), we verified and demonstrated three RSA scenarios:
 
-1. **Official RSA-896 Factor Verification:** Verified `RSA_896_P * RSA_896_Q == RSA_896_N` (896-bit modulus factored on September 19, 2026 via GNFS) and primality of both 448-bit factors.
-2. **RSA-3072 (3k3) Shared-Prime GCD:** Recovered a 1536-bit shared prime from two 3072-bit moduli via `math.gcd(N1, N2)` in `0.0149 ms`.
-3. **RSA-896 Wiener's Small-$d$ Attack:** Recovered a 200-bit private exponent $d$ from the 896-bit modulus via continued fractions in `0.14 ms` and verified round-trip decryption.
+1. **Official RSA-896 Factor Verification:** Verified `RSA_896_P * RSA_896_Q == RSA_896_N` (896-bit modulus factored on September 19, 2026 via GPU CADO-NFS, ~30 GPU-years on 2,048 GPUs; see [saweis.net/posts/rsa-896](https://saweis.net/posts/rsa-896) and [postquantum.com](https://postquantum.com/security-pqc/rsa-896-factored-claude-gpus/)) and primality of both 448-bit factors.
+2. **RSA-3072 (3k3) Shared-Prime GCD Demo:** Recovered a 1536-bit shared prime from two deliberately weakened 3072-bit moduli via `math.gcd(N1, N2)` in `0.0145 ms`.
+3. **RSA-896 Wiener's Small-$d$ Demo:** Recovered a synthetic 200-bit private exponent $d$ on `RSA_896_N` via continued fractions in `0.12 ms` and verified round-trip decryption.
 
 ---
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-RSA-896 and RSA-3072 (3k3) Cryptographic Challenges & Solvers.
+RSA-896 and RSA-3072 (3k3) Cryptographic Demos.
+Requires Python 3.10+.
 
-1. Official RSA-896 Factor Verification (N = p * q, factored Sept 2026).
-2. RSA-3072 (3k3) Shared-Prime GCD Attack.
-3. RSA-896 Wiener's Small-d Continued Fraction Attack.
+1. Official RSA-896 Factor Verification (N = p * q, factored Sept 19, 2026).
+2. RSA-3072 (3k3) Shared-Prime GCD Demo (deliberately weakened keygen).
+3. RSA-896 Wiener's Small-d Demo (synthetic e/d on RSA_896_N).
 """
 
 import math
@@ -48,6 +49,7 @@ def is_probable_prime(n: int, k: int = 20) -> bool:
 
 
 def gen_prime(bits: int) -> int:
+    """Educational prime generator (non-constant-time Miller-Rabin; not for production)."""
     while True:
         cand = secrets.randbits(bits) | (1 << (bits - 1)) | 1
         if is_probable_prime(cand):
@@ -97,7 +99,7 @@ def main():
     print(f"RSA-896 bit length: {RSA_896_N.bit_length()} bits")
     print("SUCCESS: RSA_896_P * RSA_896_Q == RSA_896_N and both factors are prime.")
 
-    print("\n=== 2. RSA-3072 (3k3) Shared-Prime GCD Attack ===")
+    print("\n=== 2. RSA-3072 (3k3) Shared-Prime GCD Demo ===")
     t_gen = time.perf_counter()
     p_shared = gen_prime(1536)
     while True:
@@ -119,7 +121,7 @@ def main():
     print(f"RSA-3072 bit lengths: N1={n1.bit_length()} bits, N2={n2.bit_length()} bits")
     print(f"SUCCESS: Shared prime recovered via gcd(N1, N2) in {atk_ms:.4f} ms (keygen: {gen_ms:.1f} ms).")
 
-    print("\n=== 3. RSA-896 Wiener's Small-d Attack (d < N^0.25 / 3) ===")
+    print("\n=== 3. RSA-896 Wiener's Small-d Demo (synthetic d < N^0.25 / 3) ===")
     phi = (RSA_896_P - 1) * (RSA_896_Q - 1)
     while True:
         d_small = secrets.randbits(200) | 1

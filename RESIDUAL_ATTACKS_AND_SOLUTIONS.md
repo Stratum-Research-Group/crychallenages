@@ -1,6 +1,6 @@
 # Residual Cryptographic Attacks & Solutions (Post-Remediation Hardening)
 
-Even after applying primary remediations (RSA-3072, $e = 65537$, CSPRNG primes, RFC 6979 deterministic nonces, constant-time scalar multiplication), implementation- and protocol-layer weaknesses remain. [residual_attacks_and_solutions.py](file:///home/akarta/Projects/0.WiP/other/residual_attacks_and_solutions.py) demonstrates and verifies three of them:
+Even after applying primary remediations (RSA-3072, $e = 65537$, CSPRNG primes, RFC 6979 deterministic nonces, constant-time scalar multiplication), implementation- and protocol-layer weaknesses remain. [residual_attacks_and_solutions.py](residual_attacks_and_solutions.py) demonstrates and verifies three of them:
 
 ---
 
@@ -11,10 +11,10 @@ Even after applying primary remediations (RSA-3072, $e = 65537$, CSPRNG primes, 
 
 ---
 
-## 2. RSA Padding-Oracle Attacks (PKCS#1 v1.5 vs. RSA-OAEP)
+## 2. RSA-OAEP Tampered-Ciphertext Rejection
 
-- **Weakness:** Textbook RSA and PKCS#1 v1.5 encryption leak padding validity, enabling Bleichenbacher adaptive chosen-ciphertext attacks without factoring $N$.
-- **Solution:** Use **RSA-OAEP** (encryption) and **RSA-PSS** (signatures), which reject malformed or tampered ciphertexts uniformly (`ValueError`).
+- **Weakness:** Textbook RSA and PKCS#1 v1.5 encryption can leak padding validity in oracle settings, enabling Bleichenbacher adaptive chosen-ciphertext attacks without factoring $N$.
+- **Solution:** Use **RSA-OAEP** (encryption) and **RSA-PSS** (signatures); the demo verifies that RSA-OAEP rejects a tampered ciphertext with a uniform `ValueError`.
 
 ---
 

@@ -2,7 +2,7 @@
 
 ## 1. Overview & Results
 
-In [p384_hnp_challenge.py](file:///home/akarta/Projects/0.WiP/other/p384_hnp_challenge.py), we demonstrated a full recovery of a **384-bit NIST P-384 (`secp384r1`) ECDSA private key** $d$ from **20 signatures** where each ephemeral nonce $k_i$ had a **32-bit MSB zero-bias** ($0 < k_i < 2^{352}$).
+In [p384_hnp_challenge.py](p384_hnp_challenge.py), we demonstrated a full recovery of a **384-bit NIST P-384 (`secp384r1`) ECDSA private key** $d$ from **20 signatures** where each ephemeral nonce $k_i$ had a **32-bit MSB zero-bias** ($0 < k_i < 2^{352}$).
 
 - **Lattice dimension:** $22 \times 22$ (Kannan embedding)
 - **Reduction algorithm:** Pure-Python LLL ($\delta = 0.75$, `float64` Gram-Schmidt; sufficient for 32-bit bias, while smaller biases require arbitrary-precision `fpylll`/`SageMath`)
