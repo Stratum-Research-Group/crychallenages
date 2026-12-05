@@ -1,0 +1,38 @@
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import exponential_bypass_methods as ebm
+import kernels_ctypes as kc
+import pca_analysis as pca
+import rsa896_3k3_challenges as rsa_ch
+
+
+def test_rsa896_factors():
+    assert rsa_ch.RSA_896_P * rsa_ch.RSA_896_Q == rsa_ch.RSA_896_N
+
+
+def test_wiener_attack():
+    p, q = 1000000007, 1000000009
+    n, phi = p * q, (p - 1) * (q - 1)
+    d = 17
+    e = pow(d, -1, phi)
+    assert rsa_ch.wiener_attack(e, n) == d
+
+
+def test_shor_and_sieve():
+    assert ebm.qft_period_find(7, 15) == 4
+    p, q = ebm.smooth_relation_factor(131071 * 131101, bound=250)
+    assert p * q == 131071 * 131101
+
+
+def test_ctypes_kernels():
+    assert kc.pow_mod64_ct(7, 4, 15) == 1
+    assert kc.tonelli_shanks(10, 13) in (6, 7)
+
+
+def test_pca():
+    proj, exp = pca.pca_fit_transform([[1.0, 2.0], [2.0, 4.0], [3.0, 6.0]], n_components=1)
+    assert len(proj) == 3 and exp[0] > 0.99
