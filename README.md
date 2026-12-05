@@ -16,6 +16,7 @@ python3 challenges/run_all.py
 ```
 
 - **Challenges (`challenges/`):** `run_all.py` runs `C1`, `C2A`, `C2B`, `C4`, `C5`, `C6`, `C7` (if `sage` installed), `C8`, `C9`, `C12`, and `C13` (if `a/` vectors present). `C3`, `C10`, and `C11` are standalone scripts.
+- **PQC & Formal (`pqc_and_formal/`):** `PerfectSecrecy.lean` (Lean 4 OTP proof), `mlkem_keycheck.py`, `slh_dsa_ref.py`, and `test_sidechannels.py`.
 
 ## Scripts & Kernels
 - **P-384 ECDSA HNP (Biased Nonce) Demo:** `python3 p384_hnp_challenge.py` — see [P384_HNP_WEAKNESS.md](P384_HNP_WEAKNESS.md)
