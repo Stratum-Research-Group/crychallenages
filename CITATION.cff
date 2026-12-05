@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it as below."
-title: "crychallenages: Cryptographic Challenges, Kernels & Hardening Demos"
+title: "Cry Me a River: Cryptographic Challenges, Kernels & Hardening Demos"
 authors:
-  - name: "Stratum Research Group"
-repository-code: "https://github.com/Stratum-Research-Group/crychallenages"
+  - name: "Nicholas Charles Mynhardt"
+    affiliation: "Stratum Research Group"
+repository-code: "https://github.com/Stratum-Research-Group/crymeariver"
 license: "Apache-2.0"
