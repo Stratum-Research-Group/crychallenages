@@ -9,7 +9,10 @@ Demonstrates recovering a 384-bit ECDSA private key from biased nonces
 import hashlib
 import secrets
 import time
+from decimal import Decimal, getcontext
 from cryptography.hazmat.primitives.asymmetric import ec
+
+getcontext().prec = 160
 
 # NIST P-384 (secp384r1) curve order n
 P384_N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC7634D81F4372DDF581A0DB248B0A77AECEC196ACCC52973
