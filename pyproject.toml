@@ -1,0 +1,8 @@
+[project]
+name = "crychallenages"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["cryptography>=41.0.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

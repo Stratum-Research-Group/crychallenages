@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "crychallenages: Cryptographic Challenges, Kernels & Hardening Demos"
+authors:
+  - name: "Stratum Research Group"
+repository-code: "https://github.com/Stratum-Research-Group/crychallenages"
+license: "Apache-2.0"
