@@ -2,7 +2,15 @@
 
 By **Nicholas Charles Mynhardt** (Stratum Research Group).
 
-Requires **Python 3.10+**, `g++` (C++20 + OpenMP), and optionally CUDA `nvcc`.
+## About, Scope & Purpose
+**Cry Me a River** is an open-source cryptographic research and educational repository demonstrating:
+- **Reproducible Cryptographic Weaknesses:** Lattice-based ECDSA Hidden Number Problem (`P-256`, `P-384`), RSA small-$d$ (Wiener), Hastad $e=3$ broadcast, Bleichenbacher padding oracle, Bellcore CRT fault injection, batch GCD on shared primes, and Coppersmith partial-$p$ factoring.
+- **High-Performance Kernels:** Standalone C++20 (`__uint128_t` Montgomery CIOS, OpenMP+SIMD line-sieving, P-384 Jacobian arithmetic) and CUDA (`batch_modexp.cu`) kernels with Python `ctypes` bindings.
+- **Hardening & Mitigations:** RFC 6979 deterministic nonces, post-sign CRT verification, RSA-OAEP, low-$s$ canonicalization, and FIPS 203/204/205 PQC reference checks.
+
+*Scope:* All targets are published historical factorizations (RSA-896, RSA-250) or locally generated seeded keys/oracles. None of the demos break properly generated, full-entropy RSA-3072 or P-384 keys.
+
+Requires **Python 3.10+**, `g++` (C++20 + OpenMP), and optionally CUDA `nvcc` and `sagemath`.
 
 ## Setup
 ```bash

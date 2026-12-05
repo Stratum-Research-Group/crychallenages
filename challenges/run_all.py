@@ -22,6 +22,7 @@ CHALLENGES = [
 
 def main():
     rows = []
+    failed = False
     for runner, script in CHALLENGES:
         if runner == "sage" and shutil.which("sage") is None:
             line = f"[SKIP] {script}: sage not installed"
@@ -31,10 +32,17 @@ def main():
         try:
             proc = subprocess.run([runner, script], capture_output=True, text=True, check=True)
             for line in proc.stdout.strip().splitlines():
-                status = "SKIP" if "skipped" in line.lower() else "PASS"
-                rows.append((script, f"[{status}] {line}"))
+                low = line.lower()
+                if "skipped" in low:
+                    tag = "SKIP"
+                elif any(k in low for k in ("pass", "recovered", "factored", "checked")):
+                    tag = "PASS"
+                else:
+                    tag = "INFO"
+                rows.append((script, f"[{tag}] {line}"))
                 print(line)
         except subprocess.CalledProcessError as exc:
+            failed = True
             err = (exc.stderr or exc.stdout or str(exc)).strip().splitlines()[-1:] or ["error"]
             rows.append((script, f"[FAIL] {err[0]}"))
             print(f"[FAIL] {script}: {err[0]}")
@@ -52,6 +60,8 @@ def main():
 
     Path("RESULTS.md").write_text("\n".join(md) + "\n")
     print("\nWrote RESULTS.md")
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
