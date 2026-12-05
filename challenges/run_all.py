@@ -20,6 +20,15 @@ CHALLENGES = [
     ("python3", "challenges/c11_ascad_pca.py"),
     ("python3", "challenges/c12_shor_and_resources.py"),
     ("python3", "challenges/c13_pqc_acvp.py"),
+    ("python3", "challenges/c14_common_modulus.py"),
+    ("python3", "challenges/c15_pohlig_hellman.py"),
+    ("python3", "challenges/c17_aes_gcm_nonce_reuse.py"),
+    ("python3", "challenges/c18_cbc_padding_oracle.py"),
+    ("python3", "challenges/c19_fermat_close_primes.py"),
+    ("python3", "challenges/c20_franklin_reiter.py"),
+    ("python3", "challenges/c21_mt19937_clone.py"),
+    ("python3", "challenges/c22_hash_length_extension.py"),
+    ("python3", "challenges/c23_e3_sig_forgery.py"),
 ]
 
 
