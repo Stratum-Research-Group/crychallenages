@@ -6,21 +6,22 @@ import sys
 from pathlib import Path
 
 CHALLENGES = [
-    "challenges/c1_c2a_verify.py",
-    "challenges/c2b_factoring_ladder.py",
-    "challenges/c4_wiener_sweep.py",
-    "challenges/c6_ecdsa_nonce_reuse.py",
-    "challenges/c7_c11_status.py",
-    "challenges/c8_hastad_broadcast.py",
-    "challenges/c9_crt_fault.py",
-    "challenges/c12_shor_and_resources.py",
+    ("python3", "challenges/c1_c2a_verify.py"),
+    ("python3", "challenges/c2b_factoring_ladder.py"),
+    ("python3", "challenges/c4_wiener_sweep.py"),
+    ("python3", "challenges/c5_hnp_fpylll_grid.py"),
+    ("python3", "challenges/c6_ecdsa_nonce_reuse.py"),
+    ("sage", "challenges/c7_coppersmith.sage"),
+    ("python3", "challenges/c8_hastad_broadcast.py"),
+    ("python3", "challenges/c9_crt_fault.py"),
+    ("python3", "challenges/c12_shor_and_resources.py"),
 ]
 
 
 def main():
     rows = []
-    for script in CHALLENGES:
-        proc = subprocess.run([sys.executable, script], capture_output=True, text=True, check=True)
+    for runner, script in CHALLENGES:
+        proc = subprocess.run([runner, script], capture_output=True, text=True, check=True)
         for line in proc.stdout.strip().splitlines():
             rows.append((script, line))
             print(line)
