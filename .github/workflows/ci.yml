@@ -22,6 +22,7 @@ jobs:
         run: |
           pytest tests/test_all.py -v
           python3 pca_analysis.py
+          python3 pqc_and_formal/test_sidechannels.py
           python3 exponential_bypass_methods.py
           python3 residual_attacks_and_solutions.py
           python3 rsa896_3k3_challenges.py
