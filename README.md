@@ -54,6 +54,33 @@ python3 challenges/run_all.py
 | `C13` (ML-KEM / ML-DSA) | ACVP vector length check | Checks `ek/dk/pk/sk` byte lengths & `tcId` against `a/` |
 | `C11` (ASCAD) | Real-trace first-order CPA | Runs on `data/ASCAD.h5` (`h5py` + `numpy`); masked traces stay near random rank |
 
+## Challenge Index (`C1`–`C23`)
+| ID | Script | What It Demonstrates |
+| :--- | :--- | :--- |
+| `C1` | `c1_c2a_verify.py` | Verifies published RSA-896 factors ($p \cdot q = N$, 40-round Miller-Rabin) |
+| `C2A` | `c1_c2a_verify.py` | Verifies published RSA-250 factors |
+| `C2B` | `c2b_factoring_ladder.py` | Scaled Pollard-rho factoring ladder (35, 48, 60-bit) |
+| `C3` | `c3_batch_gcd.py` | Batch GCD product/remainder tree on shared-prime corpus (`N=1k, 10k`) |
+| `C4` | `c4_wiener_sweep.py` | Wiener small-$d$ continued-fraction sweep ($\delta = 0.20$–$0.40$) |
+| `C5` | `c5_hnp_fpylll_grid.py` | `fpylll` LLL/BKZ-20 HNP grid on P-256 & P-384 + `b=0` control |
+| `C6` | `c6_ecdsa_nonce_reuse.py` | Closed-form ECDSA nonce-reuse recovery (`1000/1000` on P-256 & P-384) |
+| `C7` | `c7_coppersmith.sage` | SageMath `small_roots` partial-$p$ factoring (`45%`–`60%`) |
+| `C8` | `c8_hastad_broadcast.py` | Hastad $e=3$ CRT broadcast (`200/200`) + RSA-OAEP control |
+| `C9` | `c9_crt_fault.py` | Bellcore 2048-bit CRT fault (`1000/1000`) + verify-before-release control |
+| `C10` | `c10_bleichenbacher.py` | Bleichenbacher 1998 PKCS#1 v1.5 padding oracle (1024-bit) |
+| `C11` | `c11_ascad_pca.py` | Real `ASCAD.h5` 1st/2nd-order CPA + PCA-Template (`rank=3/256`) |
+| `C12` | `c12_shor_and_resources.py` | Shor QFT simulator (`N=15, 21, 35`) + RSA-2048 resource estimate |
+| `C13` | `c13_pqc_acvp.py` | FIPS 203 ML-KEM & FIPS 204 ML-DSA ACVP vector checks |
+| `C14` | `c14_common_modulus.py` | RSA common-modulus Extended GCD (`200/200`) |
+| `C15` | `c15_pohlig_hellman.py` | Pohlig-Hellman + BSGS discrete log on smooth-order group (`50/50`) |
+| `C17` | `c17_aes_gcm_nonce_reuse.py` | AES-GCM nonce-reuse GHASH key $H$ recovery & tag forgery |
+| `C18` | `c18_cbc_padding_oracle.py` | AES-CBC PKCS#7 padding oracle (`10/10`) |
+| `C19` | `c19_fermat_close_primes.py` | Fermat close-prime 2048-bit RSA factoring (`10/10`) |
+| `C20` | `c20_franklin_reiter.py` | Franklin-Reiter $e=3$ related-message polynomial GCD (`50/50`) |
+| `C21` | `c21_mt19937_clone.py` | MT19937 state cloning (`100/100` future outputs predicted) |
+| `C22` | `c22_hash_length_extension.py` | SHA-256 length-extension forgery (`20/20`) + HMAC control |
+| `C23` | `c23_e3_sig_forgery.py` | Bleichenbacher $e=3$ signature forgery (`20/20` lax, `0/20` strict) |
+
 ## Documentation & Metadata
 - [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks
 - [P384_HNP_WEAKNESS.md](P384_HNP_WEAKNESS.md), [RSA_896_3K3_WEAKNESS.md](RSA_896_3K3_WEAKNESS.md), [RESIDUAL_ATTACKS_AND_SOLUTIONS.md](RESIDUAL_ATTACKS_AND_SOLUTIONS.md), [BYPASSING_EXPONENTIAL_SEARCH.md](BYPASSING_EXPONENTIAL_SEARCH.md)
