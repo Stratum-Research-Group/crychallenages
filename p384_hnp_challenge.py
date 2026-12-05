@@ -3,7 +3,7 @@
 NIST P-384 ECDSA Hidden Number Problem (HNP) Challenge & LLL Solver.
 
 Demonstrates recovering a 384-bit ECDSA private key from biased nonces
-(32-bit MSB zero-bias: 0 < k_i < 2^352) using pure-Python float64-GSO LLL.
+(32-bit MSB zero-bias: 0 < k_i < 2^352) using pure-Python Decimal-GSO LLL.
 """
 
 import hashlib
@@ -18,23 +18,23 @@ getcontext().prec = 160
 P384_N = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC7634D81F4372DDF581A0DB248B0A77AECEC196ACCC52973
 
 
-def lll_reduce(basis: list[list[int]], delta: float = 0.75) -> list[list[int]]:
-    """Fast LLL lattice basis reduction using float64 Gram-Schmidt."""
+def lll_reduce(basis: list[list[int]], delta: Decimal = Decimal("0.75")) -> list[list[int]]:
+    """LLL lattice basis reduction using 160-digit Decimal Gram-Schmidt."""
     n = len(basis)
     m = len(basis[0])
     b = [list(row) for row in basis]
 
-    # Scale to float for Gram-Schmidt
-    bf = [[float(x) for x in row] for row in b]
-    ortho = [[0.0] * m for _ in range(n)]
-    mu = [[0.0] * n for _ in range(n)]
-    norm_sq = [0.0] * n
+    bf = [[Decimal(x) for x in row] for row in b]
+    ortho = [[Decimal(0)] * m for _ in range(n)]
+    mu = [[Decimal(0)] * n for _ in range(n)]
+    norm_sq = [Decimal(0)] * n
+    half = Decimal("0.5")
 
     def update_gs(start: int):
         for i in range(start, n):
             v = list(bf[i])
             for j in range(i):
-                if norm_sq[j] > 0.0:
+                if norm_sq[j] > 0:
                     mu[i][j] = sum(bf[i][k] * ortho[j][k] for k in range(m)) / norm_sq[j]
                     v = [v[k] - mu[i][j] * ortho[j][k] for k in range(m)]
             ortho[i] = v
@@ -44,11 +44,11 @@ def lll_reduce(basis: list[list[int]], delta: float = 0.75) -> list[list[int]]:
     k = 1
     while k < n:
         for j in range(k - 1, -1, -1):
-            if abs(mu[k][j]) > 0.5:
-                q = round(mu[k][j])
+            if abs(mu[k][j]) > half:
+                q = int(round(mu[k][j]))
                 if q != 0:
                     b[k] = [b[k][i] - q * b[j][i] for i in range(m)]
-                    bf[k] = [float(x) for x in b[k]]
+                    bf[k] = [Decimal(x) for x in b[k]]
                     update_gs(k)
 
         if norm_sq[k] >= (delta - mu[k][k - 1] ** 2) * norm_sq[k - 1]:

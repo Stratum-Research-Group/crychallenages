@@ -32,5 +32,10 @@ def rsa_crt_decrypt_verified(ct: int, p: int, q: int, dp: int, dq: int, qinv: in
 if __name__ == "__main__":
     assert pow_mod64_ct(7, 4, 15) == 1
     assert tonelli_shanks(10, 13) in (6, 7)
-    assert rsa_crt_decrypt_verified(12345, 1000000007, 1000000009, 123, 456, 500000004, 65537) == 0
-    print("SUCCESS: Python ctypes bindings for libcrypto_kernels.so verified.")
+    p, q, e = 1000000007, 1000000009, 65537
+    dp, dq, qinv = pow(e, -1, p - 1), pow(e, -1, q - 1), pow(q, -1, p)
+    pt = 0x43525950
+    ct = pow_mod64_ct(pt, e, p * q)
+    assert rsa_crt_decrypt_verified(ct, p, q, dp, dq, qinv, e) == pt
+    assert rsa_crt_decrypt_verified(ct, p, q, dp ^ 1, dq, qinv, e) == 0
+    print("SUCCESS: Python ctypes bindings (valid decrypt + fault guard) verified.")
