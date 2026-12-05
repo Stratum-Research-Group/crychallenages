@@ -245,6 +245,37 @@ JacobianP384 ec_dbl_p384_mont(const JacobianP384& P, const BigInt<6>& p, uint64_
     return {X3, Y3, Z3};
 }
 
+JacobianP384 ec_add_p384_mont(const JacobianP384& P, const JacobianP384& Q,
+                              const BigInt<6>& p, uint64_t p0_inv) {
+    BigInt<6> Z1Z1 = mont_mul(P.Z, P.Z, p, p0_inv);
+    BigInt<6> Z2Z2 = mont_mul(Q.Z, Q.Z, p, p0_inv);
+    BigInt<6> U1 = mont_mul(P.X, Z2Z2, p, p0_inv);
+    BigInt<6> U2 = mont_mul(Q.X, Z1Z1, p, p0_inv);
+    BigInt<6> S1 = mont_mul(P.Y, mont_mul(Q.Z, Z2Z2, p, p0_inv), p, p0_inv);
+    BigInt<6> S2 = mont_mul(Q.Y, mont_mul(P.Z, Z1Z1, p, p0_inv), p, p0_inv);
+    BigInt<6> H = sub_mod(U2, U1, p);
+    BigInt<6> R = sub_mod(S2, S1, p);
+    BigInt<6> H2 = mont_mul(H, H, p, p0_inv);
+    BigInt<6> H3 = mont_mul(H, H2, p, p0_inv);
+    BigInt<6> U1H2 = mont_mul(U1, H2, p, p0_inv);
+    BigInt<6> X3 = sub_mod(sub_mod(mont_mul(R, R, p, p0_inv), H3, p), add_mod(U1H2, U1H2, p), p);
+    BigInt<6> Y3 = sub_mod(mont_mul(R, sub_mod(U1H2, X3, p), p, p0_inv), mont_mul(S1, H3, p, p0_inv), p);
+    BigInt<6> Z3 = mont_mul(H, mont_mul(P.Z, Q.Z, p, p0_inv), p, p0_inv);
+    return {X3, Y3, Z3};
+}
+
+JacobianP384 ec_mul_p384_mont(const JacobianP384& G, const BigInt<6>& k,
+                              const BigInt<6>& p, uint64_t p0_inv) {
+    JacobianP384 R = G;
+    for (int limb = 5; limb >= 0; --limb) {
+        for (int bit = 63; bit >= 0; --bit) {
+            R = ec_dbl_p384_mont(R, p, p0_inv);
+            if ((k.d[limb] >> bit) & 1ULL) R = ec_add_p384_mont(R, G, p, p0_inv);
+        }
+    }
+    return R;
+}
+
 // 8. C ABI exports for Python ctypes (.so)
 extern "C" {
 uint64_t c_pow_mod64_ct(uint64_t base, uint64_t exp, uint64_t mod) {
