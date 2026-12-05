@@ -69,5 +69,25 @@ int main() {
     double ms_sieve = std::chrono::duration<double, std::milli>(t3 - t2).count();
     std::cout << "Line-Sieve Kernel: " << SIEVE_LEN << " elements (" << primes.size()
               << " primes) in " << ms_sieve << " ms (hits=" << hits << ")\n";
+
+    // 3. End-to-end RSA challenge decryption using pow_mod kernel
+    // 64-bit semiprime N = 1000000007 * 1000000009, e = 65537
+    uint64_t p = 1000000007ULL, q = 1000000009ULL;
+    uint64_t N = p * q;
+    uint64_t phi = (p - 1) * (q - 1);
+    uint64_t e = 65537ULL;
+    // Extended GCD for d = e^-1 mod phi
+    int64_t t = 0, newt = 1, r = static_cast<int64_t>(phi), newr = static_cast<int64_t>(e);
+    while (newr != 0) {
+        int64_t quot = r / newr;
+        int64_t tmp_t = t - quot * newt; t = newt; newt = tmp_t;
+        int64_t tmp_r = r - quot * newr; r = newr; newr = tmp_r;
+    }
+    uint64_t d = static_cast<uint64_t>(t < 0 ? t + static_cast<int64_t>(phi) : t);
+    uint64_t pt = 0x43525950544FULL;  // "CRYPTO"
+    uint64_t ct = pow_mod(pt, e, N);
+    uint64_t dec = pow_mod(ct, d, N);
+    std::cout << "RSA Decrypt Kernel: ct=" << ct << " -> dec=0x" << std::hex << dec
+              << std::dec << (dec == pt ? " (MATCH)" : " (MISMATCH)") << "\n";
     return 0;
 }

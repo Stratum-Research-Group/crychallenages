@@ -15,3 +15,4 @@ pip install -r requirements.txt
 - **Residual Attacks & Hardening:** `python3 residual_attacks_and_solutions.py` — see [RESIDUAL_ATTACKS_AND_SOLUTIONS.md](RESIDUAL_ATTACKS_AND_SOLUTIONS.md)
 - **Principal Component Analysis (PCA) Side-Channel Demo:** `python3 pca_analysis.py`
 - **Exponential-Bypass Methods (Shor QFT & Smooth-Relation Sieve):** `python3 exponential_bypass_methods.py` — see [BYPASSING_EXPONENTIAL_SEARCH.md](BYPASSING_EXPONENTIAL_SEARCH.md)
+- **C++20 ModExp, Line-Sieve & RSA Decrypt Kernels:** `g++ -O3 -march=native -std=c++20 crypto_kernels.cpp -o crypto_kernels && ./crypto_kernels`
