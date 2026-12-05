@@ -18,8 +18,9 @@ jobs:
           ./crypto_kernels
           g++ -O3 -march=native -std=c++20 -fopenmp -shared -fPIC crypto_kernels.cpp -o libcrypto_kernels.so
           python3 kernels_ctypes.py
-      - name: Run Python challenges & demos
+      - name: Run Python challenges & tests
         run: |
+          pytest tests/test_all.py -v
           python3 pca_analysis.py
           python3 exponential_bypass_methods.py
           python3 residual_attacks_and_solutions.py
