@@ -5,3 +5,6 @@ __pycache__/
 crypto_kernels
 batch_modexp
 libcrypto_kernels.so
+data/
+*.h5
+*.zip
