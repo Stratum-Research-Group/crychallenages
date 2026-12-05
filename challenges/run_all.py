@@ -9,6 +9,7 @@ from pathlib import Path
 CHALLENGES = [
     ("python3", "challenges/c1_c2a_verify.py"),
     ("python3", "challenges/c2b_factoring_ladder.py"),
+    ("python3", "challenges/c3_batch_gcd.py"),
     ("python3", "challenges/c4_wiener_sweep.py"),
     ("python3", "challenges/c5_hnp_fpylll_grid.py"),
     ("python3", "challenges/c6_ecdsa_nonce_reuse.py"),
@@ -26,7 +27,7 @@ def main():
     rows = []
     failed = False
     for runner, script in CHALLENGES:
-        if fast and ("c5_" in script or "c7_" in script):
+        if fast and ("c5_" in script or "c7_" in script or "c3_" in script):
             rows.append((script, f"[SKIP] {script}: skipped in --fast mode"))
             continue
         if runner == "sage" and shutil.which("sage") is None:
