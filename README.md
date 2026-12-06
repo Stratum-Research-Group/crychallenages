@@ -67,6 +67,8 @@ Requires **Python 3.10+**, `g++` (C++20 + OpenMP), and optionally CUDA `nvcc` an
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+# Optional lattice extras (for C5, C24):
+# pip install -r requirements-extras.txt
 ```
 
 ### C++20 & CUDA Kernels
