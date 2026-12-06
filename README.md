@@ -150,6 +150,7 @@ python3 challenges/run_all.py
 | `C22` | `c22_hash_length_extension.py` | SHA-256 length-extension forgery (`20/20`) + HMAC control |
 | `C23` | `c23_e3_sig_forgery.py` | Bleichenbacher $e=3$ signature forgery (`20/20` lax, `0/20` strict) |
 | `C24` | `c24_lwe_bkz_ladder.py` | LWE primal uSVP `fpylll` BKZ-20 ladder (`n=20, 30, 40`) + noise control |
+| `C25` | `c25_sha1_space_probes.py` | Differential, $\mathbb{F}_2$ ANF degree, and Grover ($N=1024$) space probes |
 
 ---
 

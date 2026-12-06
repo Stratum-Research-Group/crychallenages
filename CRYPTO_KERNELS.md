@@ -24,3 +24,5 @@ g++ -O3 -march=native -std=c++20 -fopenmp -shared -fPIC crypto_kernels.cpp -o li
 - **`pow_mod64_ct` GPU (RTX 5060 Ti, `batch_modexp.cu`):** `1,048,576` ops in `146.95 ms` (~`7.14M` ops/sec)
 - **SHA-1 Preimage CPU (`nist_seed_bench.cpp`, Ryzen 5 7600X OpenMP):** `20,000,000` hashes in `0.916 s` (`21.84 MH/s`) — standalone throughput benchmark for undisclosed NIST P-192..P-521 curve-seed preimages.
 - **SHA-1 Preimage GPU (`nist_seed_bench.cu`, RTX 5060 Ti `sm_120` + `LOP3.B32`):** `4,294,967,296` ($2^{32}$) hashes in `0.342 s` (`12.55 GH/s`) — standalone throughput benchmark (not a challenge or defense).
+- **Turbo Multi-Challenge GPU (`crymeariver_turbo_challenges.cu`, RTX 5060 Ti `sm_120`):** `1,048,576 x 64-bit` CT `pow_mod` in `4.98 ms` (~`210M ops/sec`); 60-bit parallel Pollard's rho (`65,536` walks) in `44.23 ms`.
+- **Turbo SHA-1 (`crymeariver_turbo_sha1.cu`, precomputed rounds 0–3):** `4,294,967,296` hashes in `0.352 s` (`12.19 GH/s`).
