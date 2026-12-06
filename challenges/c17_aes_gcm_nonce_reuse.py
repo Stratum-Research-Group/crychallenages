@@ -90,18 +90,18 @@ def main():
     recovered = aes.decrypt(nonce, forged_ct + forged_tag, b"")
     assert recovered == bytes(x ^ y for x, y in zip(pt_a, b"\x00" * 15 + b"\x03"))
     # Negative control: unique nonces produce distinct Ej0 masks, so reused-nonce forgery fails
-    nonce2 = os.urandom(12)
-    ob2 = aes.encrypt(nonce2, pt_b, b"")
-    tb2 = int.from_bytes(ob2[-16:], "big")
     ctrl_ok = 0
-    try:
-        aes.decrypt(nonce2, forged_ct + forged_tag, b"")
-        ctrl_ok = 1
-    except Exception:
-        pass
+    for _ in range(10):
+        nonce2 = os.urandom(12)
+        _ = aes.encrypt(nonce2, pt_b, b"")
+        try:
+            aes.decrypt(nonce2, forged_ct + forged_tag, b"")
+            ctrl_ok += 1
+        except Exception:
+            pass
     assert ctrl_ok == 0
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C17 AES-GCM Nonce-Reuse: recovered GHASH H & forged valid tag, unique_nonce_ctrl={ctrl_ok}/1 ({ms:.1f} ms)")
+    print(f"C17 AES-GCM Nonce-Reuse: recovered GHASH H & forged valid tag, unique_nonce_ctrl={ctrl_ok}/10 ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

@@ -67,16 +67,24 @@ def main():
             ok += 1
     ms = (time.perf_counter() - t0) * 1000
     assert ok == trials
-    # Negative control: Encrypt-then-MAC (HMAC-SHA256) rejects tampered IV/padding before decrypting
+    # Negative control: Encrypt-then-MAC (HMAC-SHA256) rejects tampered IV/ciphertext before decrypting
     import hmac, hashlib
     mac_key = os.urandom(16)
     mac_ctrl = 0
     for _ in range(trials):
+        msg_m = rng.randbytes(16)
         iv_m = rng.randbytes(16)
-        ct_m = rng.randbytes(16)
+        padder = padding.PKCS7(128).padder()
+        padded_m = padder.update(msg_m) + padder.finalize()
+        enc_m = Cipher(algorithms.AES(os.urandom(16)), modes.CBC(iv_m)).encryptor()
+        ct_m = enc_m.update(padded_m) + enc_m.finalize()
         tag_m = hmac.new(mac_key, iv_m + ct_m, hashlib.sha256).digest()
-        tampered = bytes([iv_m[0] ^ 1]) + iv_m[1:]
-        if hmac.compare_digest(hmac.new(mac_key, tampered + ct_m, hashlib.sha256).digest(), tag_m):
+        def etm_oracle(iv_t: bytes, ct_t: bytes) -> bool:
+            if not hmac.compare_digest(hmac.new(mac_key, iv_t + ct_t, hashlib.sha256).digest(), tag_m):
+                return False
+            return oracle(iv_t, ct_t)
+        rec_m = recover_block(etm_oracle, iv_m, ct_m[:16])
+        if rec_m == padded_m[:16]:
             mac_ctrl += 1
     assert mac_ctrl == 0
     print(f"C18 AES-CBC Padding Oracle: {ok}/{trials} recovered, etm_ctrl={mac_ctrl}/{trials} ({ms:.1f} ms)")
