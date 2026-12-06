@@ -52,7 +52,8 @@ def main():
         print("C24 LWE BKZ Ladder: skipped (fpylll not installed)")
         return
     q = 3329
-    for n, m in ((20, 40), (30, 60), (40, 80)):
+    dims = ((20, 40),) if "--fast" in sys.argv else ((20, 40), (30, 60), (40, 80))
+    for n, m in dims:
         t0 = time.perf_counter()
         ok = sum(1 for t in range(5) if solve_lwe_bkz(n, m, q, 1, 2026 + t))
         ms = (time.perf_counter() - t0) * 1000

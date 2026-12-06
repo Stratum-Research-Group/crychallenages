@@ -43,7 +43,7 @@ def main():
     rows = []
     failed = False
     for runner, script in CHALLENGES:
-        if fast and any(k in script for k in ("c5_", "c7_", "c3_", "c24_")):
+        if fast and any(k in script for k in ("c5_", "c7_", "c3_")):
             rows.append((script, f"[SKIP] {script}: skipped in --fast mode"))
             continue
         if runner == "sage" and shutil.which("sage") is None:
@@ -52,6 +52,8 @@ def main():
             print(line)
             continue
         cmd = [sys.executable if runner == "python3" else runner, script]
+        if fast and any(k in script for k in ("c10_", "c24_")):
+            cmd.append("--fast")
         try:
             proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
             for line in proc.stdout.strip().splitlines():

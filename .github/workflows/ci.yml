@@ -13,7 +13,10 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y libfplll-dev libmpfr-dev libgmp-dev
-          pip install -r requirements.txt -r requirements-extras.txt
+          pip install -r requirements.txt -r requirements-extras.txt ruff
+          pip check
+      - name: Lint
+        run: ruff check challenges/ tests/
       - name: Build and run C++20 kernels
         run: |
           make clean && make test

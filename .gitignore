@@ -5,6 +5,10 @@ __pycache__/
 crypto_kernels
 batch_modexp
 libcrypto_kernels.so
+nist_seed_bench
+nist_seed_bench_gpu
+crymeariver_turbo_challenges
+crymeariver_turbo_sha1
 data/
 *.h5
 *.zip
