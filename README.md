@@ -1,8 +1,16 @@
-![Crymeariver Logo](assets/crymeariver_logo.jpg)
+<p align="center">
+  <img src="assets/crymeariver_logo.jpg" alt="Crymeariver — Stratum Research Group" width="700" />
+</p>
 
-# Cry Me a River
+# Crymeariver
 
-By **Nicholas Charles Mynhardt** (Stratum Research Group).
+**Reproducible Cryptographic Weaknesses, High-Performance Kernels & Hardening Workbench**  
+*Developed and maintained by **Stratum Research Group**.*
+
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
+[![C++20](https://img.shields.io/badge/C%2B%2B-20%20%7C%20OpenMP-00599C.svg)](CRYPTO_KERNELS.md)
+[![CUDA](https://img.shields.io/badge/CUDA-sm__120-76B900.svg)](https://developer.nvidia.com/cuda-toolkit)
+[![Organization](https://img.shields.io/badge/Owner-Stratum%20Research%20Group-black.svg)](https://github.com/Stratum-Research-Group/crymeariver)
 
 ## About, Scope & Purpose
 **Cry Me a River** is an open-source cryptographic research and educational repository demonstrating:
