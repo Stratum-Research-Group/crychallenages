@@ -1,3 +1,5 @@
+![Crymeariver Logo](assets/crymeariver_logo.jpg)
+
 # Cry Me a River
 
 By **Nicholas Charles Mynhardt** (Stratum Research Group).
