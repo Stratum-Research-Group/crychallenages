@@ -1,4 +1,4 @@
 cryptography==50.0.2
-pytest>=7.0.0
-h5py>=3.10.0
-numpy>=1.26.0
+pytest==8.3.5
+h5py==3.16.0
+numpy==2.4.4
