@@ -40,16 +40,20 @@ def main():
 
     ms = (time.perf_counter() - t0) * 1000
     assert ok == trials
-    # Negative control: actually attempt common-modulus recovery with non-coprime exponents (e1=65537, e2=65537)
+    # Negative control: different moduli (n1 != n2) with coprime e1, e2; egcd attack runs but fails
+    key2 = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    n2 = key2.public_key().public_numbers().n
     ctrl_ok = 0
-    g_ctrl, a_ctrl, b_ctrl = egcd(65537, 65537)
     for _ in range(trials):
-        m = rng.randrange(2, n - 1)
-        c1 = pow(m, 65537, n)
-        if g_ctrl == 1 and (pow(c1, a_ctrl, n) * pow(c1, b_ctrl, n)) % n == m:
+        m = rng.randrange(2, min(n, n2) - 1)
+        c1 = pow(m, e1, n)
+        c2 = pow(m, e2, n2)
+        p1 = pow(c1, a, n) if a >= 0 else pow(pow(c1, -1, n), -a, n)
+        p2 = pow(c2, b, n) if b >= 0 else pow(pow(c2, -1, n), -b, n)
+        if (p1 * p2) % n == m:
             ctrl_ok += 1
     assert ctrl_ok == 0
-    print(f"C14 RSA Common Modulus (2048-bit, e1={e1}, e2={e2}): {ok}/{trials} recovered, noncoprime_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
+    print(f"C14 RSA Common Modulus (2048-bit, e1={e1}, e2={e2}): {ok}/{trials} recovered, diffmod_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":
