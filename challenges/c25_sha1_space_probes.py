@@ -36,17 +36,18 @@ def sha1_80round_diff(trials: int = 200) -> float:
     return hw / trials
 
 
-def grover_10bit_sim(target_bits: int = 0b1010110011) -> tuple[int, int]:
+def grover_10bit_sim(target_bits: int = 0b1010110011, iters: int | None = None) -> tuple[int, int, float]:
     """Exact statevector Grover simulation on N = 1024 states."""
     N = 1024
     amp = [1.0 / math.sqrt(N)] * N
-    iters = int(round((math.pi / 4.0) * math.sqrt(N)))
+    if iters is None:
+        iters = int(round((math.pi / 4.0) * math.sqrt(N)))
     for _ in range(iters):
         amp[target_bits] = -amp[target_bits]
         mean = sum(amp) / N
         amp = [2.0 * mean - a for a in amp]
     best = max(range(N), key=lambda i: amp[i] * amp[i])
-    return best, iters
+    return best, iters, amp[target_bits] ** 2
 
 
 def anf_degree(truth_table: list[int], n_vars: int) -> int:
@@ -81,13 +82,14 @@ def main():
     hw1 = sha1_1round_diff()
     hw80 = sha1_80round_diff()
     deg1, deg4 = sha1_anf_degree_probe()
-    best, iters = grover_10bit_sim(0b1010110011)
-    assert best == 0b1010110011
+    best, iters, prob = grover_10bit_sim(0b1010110011)
+    _, _, prob_ctrl = grover_10bit_sim(0b1010110011, iters=0)
+    assert best == 0b1010110011 and prob > 0.99 and abs(prob_ctrl - 1.0 / 1024) < 1e-9
     assert hw1 < 10.0 and 70.0 < hw80 < 90.0
     assert deg1 < deg4 == 8
-    # Negative control: Grover without oracle (0 iterations) stays uniform (best != target or prob=1/1024)
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C25 Space Probes: diff(1r={hw1:.1f}/32, 80r={hw80:.1f}/160) | ANF deg(1r={deg1}, 4r={deg4}/8) | Grover(N=1024)={iters} iters ({ms:.1f} ms)")
+    print(f"C25 Space Probes: diff(1r={hw1:.1f}/32, 80r={hw80:.1f}/160) | ANF deg(1r={deg1}, 4r={deg4}/8) | Grover(N=1024)={iters} iters, p={prob:.3f}, ctrl_p={prob_ctrl:.4f} ({ms:.1f} ms)")
+    return hw1, hw80, deg1, deg4, iters, prob, prob_ctrl
 
 
 if __name__ == "__main__":
