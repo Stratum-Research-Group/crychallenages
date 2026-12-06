@@ -18,7 +18,7 @@ cuda: batch_modexp.cu
 test: all
 	./crypto_kernels
 	python3 kernels_ctypes.py
-	python3 -c "import tests.test_all as t; [getattr(t, n)() for n in dir(t) if n.startswith('test_') and 'hnp' not in n]"
+	pytest -q tests/ -k "not hnp"
 
 full: test
 	python3 p384_hnp_challenge.py

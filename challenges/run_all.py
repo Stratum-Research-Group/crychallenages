@@ -32,6 +32,9 @@ CHALLENGES = [
     ("python3", "challenges/c23_e3_sig_forgery.py"),
     ("python3", "challenges/c24_lwe_bkz_ladder.py"),
     ("python3", "challenges/c25_sha1_space_probes.py"),
+    ("sage", "challenges/c26_boneh_durfee.sage"),
+    ("python3", "challenges/c27_kocher_timing.py"),
+    ("python3", "challenges/c28_ecdsa_lcg_nonces.py"),
 ]
 
 
