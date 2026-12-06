@@ -25,7 +25,7 @@
 | `C10` | Bleichenbacher PKCS#1 v1.5 Oracle (1024-bit) | `5/5` recovered (median `9,149` queries) | — |
 | `C11` | Real `ASCAD.h5` CPA & PCA-Template | CPA `97/256`; PCA-Template `186.0/256` | Shuffled: `144.5/256` |
 | `C12` | Shor QFT Sim + RSA-2048 Estimate | `N=15` (`7/20`), `21` (`6/20`), `35` (`7/20`); ~20M qubits, ~8h | — |
-| `C13` | FIPS 203/204 ACVP Length Check | `75/75` ML-KEM & `75/75` ML-DSA lengths checked | — |
+| `C13` | FIPS 203/204 ACVP Length Check | `75/75` ML-KEM & `75/75` ML-DSA lengths checked (local `a/`; skipped on clean clone) | — |
 | `C14` | RSA Common Modulus (2048-bit) | `200/200` recovered | Distinct moduli: `0/200` |
 | `C15` | Pohlig-Hellman Smooth-Order DL | `50/50` recovered | Safe prime: `0/50` |
 | `C16` | Invalid-Curve ECDH | `10/10` recovered | Validating server: `0/10` |

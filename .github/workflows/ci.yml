@@ -11,7 +11,9 @@ jobs:
         with:
           python-version: "3.10"
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          sudo apt-get update && sudo apt-get install -y libfplll-dev libmpfr-dev libgmp-dev
+          pip install -r requirements.txt -r requirements-extras.txt
       - name: Build and run C++20 kernels
         run: |
           make clean && make test
