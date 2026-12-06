@@ -91,6 +91,9 @@ def test_c14_to_c23_smoke():
     import challenges.c15_pohlig_hellman as c15
     import challenges.c16_invalid_curve_ecdh as c16
     import challenges.c17_aes_gcm_nonce_reuse as c17
+    import challenges.c18_cbc_padding_oracle as c18
+    import challenges.c19_fermat_close_primes as c19
+    import challenges.c20_franklin_reiter as c20
     import challenges.c21_mt19937_clone as c21
     import challenges.c22_hash_length_extension as c22
     import challenges.c23_e3_sig_forgery as c23
@@ -98,6 +101,9 @@ def test_c14_to_c23_smoke():
     c15.main()
     c16.main()
     c17.main()
+    c18.main()
+    c19.main()
+    c20.main()
     c21.main()
     c22.main()
     c23.main()

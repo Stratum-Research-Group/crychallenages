@@ -48,8 +48,9 @@ def cpa_key_rank(traces: np.ndarray, pts: np.ndarray, true_key: int) -> int:
     return int(np.where(order == true_key)[0][0]) + 1
 
 
-def main():
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_PATH
+def main(path: Path | None = None):
+    if path is None:
+        path = DEFAULT_PATH
     if not path.exists():
         print(f"C11 ASCAD Side-Channel: not run ({path} not found)")
         return
@@ -108,4 +109,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else None)

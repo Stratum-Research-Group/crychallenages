@@ -47,8 +47,9 @@ def main():
             rows.append((script, line))
             print(line)
             continue
+        cmd = [sys.executable if runner == "python3" else runner, script]
         try:
-            proc = subprocess.run([runner, script], capture_output=True, text=True, check=True)
+            proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
             for line in proc.stdout.strip().splitlines():
                 low = line.lower()
                 if "skipped" in low:
