@@ -5,6 +5,7 @@ Reports oracle query count per message + implicit-rejection control (0 recoverie
 """
 
 import random
+import sys
 import time
 from cryptography.hazmat.primitives.asymmetric import rsa
 
@@ -75,7 +76,7 @@ def main():
         return 2 * B <= m < 3 * B
 
     rng = random.Random(2026)
-    trials = 5
+    trials = 1 if "--fast" in sys.argv else 5
     q_counts = []
     t0 = time.perf_counter()
     for i in range(trials):
