@@ -91,7 +91,7 @@ def test_c11_ascad_smoke():
     res = c11.main()
     if res is not None:
         med_real, med_ctrl = res
-        assert med_real > 50 and med_ctrl > 50
+        assert med_real > 80 and med_ctrl > 80
 
 
 def test_c14_to_c23_smoke():
@@ -105,6 +105,7 @@ def test_c14_to_c23_smoke():
     import challenges.c21_mt19937_clone as c21
     import challenges.c22_hash_length_extension as c22
     import challenges.c23_e3_sig_forgery as c23
+    import challenges.c25_sha1_space_probes as c25
     c14.main()
     c15.main()
     c16.main()
@@ -115,3 +116,4 @@ def test_c14_to_c23_smoke():
     c21.main()
     c22.main()
     c23.main()
+    c25.main()
