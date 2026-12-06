@@ -9,8 +9,10 @@ import random
 import time
 
 
-def bsgs(g: int, h: int, p: int, order: int) -> int:
+def bsgs(g: int, h: int, p: int, order: int, max_steps: int | None = None) -> int:
     m = math.isqrt(order) + 1
+    if max_steps is not None:
+        m = min(m, max_steps)
     table = {}
     cur = 1
     for j in range(m):
@@ -25,14 +27,14 @@ def bsgs(g: int, h: int, p: int, order: int) -> int:
     raise ValueError("BSGS failed")
 
 
-def pohlig_hellman(g: int, h: int, p: int, factors: list[tuple[int, int]]) -> int:
+def pohlig_hellman(g: int, h: int, p: int, factors: list[tuple[int, int]], max_steps: int | None = None) -> int:
     order = p - 1
     rems, mods = [], []
     for q, e in factors:
         pe = q ** e
         gi = pow(g, order // pe, p)
         hi = pow(h, order // pe, p)
-        rems.append(bsgs(gi, hi, p, pe))
+        rems.append(bsgs(gi, hi, p, pe, max_steps=max_steps))
         mods.append(pe)
     # CRT
     x = 0
@@ -83,7 +85,7 @@ def main():
         x_s = rng.randrange(1, q_safe)
         h_s = pow(2, x_s, p_safe)
         try:
-            if pohlig_hellman(2, h_s, p_safe, [(2, 1), (1000, 1)]) == x_s:
+            if pohlig_hellman(2, h_s, p_safe, [(2, 1), (q_safe, 1)], max_steps=1000) == x_s:
                 ctrl_ok += 1
         except ValueError:
             pass

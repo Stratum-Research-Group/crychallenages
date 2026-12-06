@@ -117,7 +117,7 @@ python3 challenges/run_all.py
 | `C1` (RSA-896), `C2A` (RSA-250) | Published factor verification | Checks `p*q == N` + 40-round Miller-Rabin (not a factoring run) |
 | `C2B`, `C3`, `C4`, `C5`, `C6`, `C7`, `C8`, `C9`, `C10`, `C12` | Seeded local challenges | Reproducible local keys/faults/oracles; see [RESULTS.md](RESULTS.md) |
 | `C13` (ML-KEM / ML-DSA) | ACVP vector length check | Checks `ek/dk/pk/sk` byte lengths & `tcId` against `a/` |
-| `C11` (ASCAD) | Real-trace CPA & PCA-Template | On `data/ASCAD.h5` (50x2,000 subsets): 1st-order CPA and class-mean PCA-Template both stay near random (~`98–128/256` median) on masked traces |
+| `C11` (ASCAD) | Real-trace CPA & PCA-Template | On `data/ASCAD.h5` (50x2,000 subsets): 1st-order CPA (`97/256`) and class-mean PCA-Template (`186.0/256` median) both stay near random on masked traces |
 
 ---
 
