@@ -12,12 +12,12 @@ from sage.all import ZZ, PolynomialRing, Matrix, next_prime, set_random_seed, in
 set_random_seed(2026)
 
 
-def boneh_durfee_recover(N, e, delta: float = 0.27, m: int = 3, t: int = 1):
+def boneh_durfee_recover(N, e, delta: float = 0.27, m: int = 5, t: int = 2):
     R = PolynomialRing(ZZ, names=("x", "y"))
     x, y = R.gen(0), R.gen(1)
     A = N + 1
     f = x * (A + y) + 1
-    X = int(N**delta)
+    X = int(2 * N**delta)
     Y = int(3 * N**0.5)
 
     polys = []
@@ -49,22 +49,23 @@ def boneh_durfee_recover(N, e, delta: float = 0.27, m: int = 3, t: int = 1):
         return expr
 
     p1 = row_to_poly(B[0])
-    p2 = row_to_poly(B[1])
-    res_x = PR_x(p1.resultant(p2, y))
-    if res_x == 0:
-        return None
-    for x0, _ in res_x.roots():
-        if x0 == 0:
+    for j in range(1, min(6, B.nrows())):
+        p2 = row_to_poly(B[j])
+        res_x = PR_x(p1.resultant(p2, y))
+        if res_x == 0:
             continue
-        p1_y = PR_y(p1(x0, PR_y.gen(0)))
-        if p1_y == 0:
-            continue
-        for y0, _ in p1_y.roots():
-            phi_cand = A + y0
-            if phi_cand > 0 and e.gcd(phi_cand) == 1:
-                d_cand = inverse_mod(e, phi_cand)
-                if pow(2, e * d_cand, N) == 2:
-                    return d_cand
+        for x0, _ in res_x.roots():
+            if x0 == 0:
+                continue
+            p1_y = PR_y(p1(x0, PR_y.gen(0)))
+            if p1_y == 0:
+                continue
+            for y0, _ in p1_y.roots():
+                phi_cand = A + y0
+                if phi_cand > 0 and e.gcd(phi_cand) == 1:
+                    d_cand = inverse_mod(e, phi_cand)
+                    if pow(2, e * d_cand, N) == 2:
+                        return d_cand
     return None
 
 
@@ -100,7 +101,7 @@ def boneh_durfee_test(bits: int = 512, delta: float = 0.27, trials: int = 3):
             ctrl_ok += 1
 
     ms = (time.time() - t0) * 1000
-    assert ok == trials and ctrl_ok == 0
+    assert ok == trials and ctrl_ok == 0, f"ok={ok}/{trials}, ctrl_ok={ctrl_ok}/{trials}"
     print(f"C26 Boneh-Durfee ({bits}-bit, delta={delta:.2f}): {ok}/{trials} recovered, full_d_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 

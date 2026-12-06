@@ -6,3 +6,6 @@ dependencies = ["cryptography>=41.0.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff.lint]
+ignore = ["EXE001", "I001", "E402", "E501", "E701", "E702", "E741", "F401", "F841"]

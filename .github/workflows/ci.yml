@@ -13,7 +13,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update && sudo apt-get install -y libfplll-dev libmpfr-dev libgmp-dev
-          pip install -r requirements.txt -r requirements-extras.txt ruff
+          pip install -r requirements.txt -r requirements-extras.txt ruff==0.11.4
           pip check
       - name: Lint
         run: ruff check challenges/ tests/
