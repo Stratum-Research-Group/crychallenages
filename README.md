@@ -153,4 +153,5 @@ python3 challenges/run_all.py
 
 ## Documentation & Metadata
 - [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks
+- [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md) — Weaknesses & remediations for `C14`–`C24` and NIST curve seeds
 - [RESULTS.md](RESULTS.md) — Generated challenge suite results
