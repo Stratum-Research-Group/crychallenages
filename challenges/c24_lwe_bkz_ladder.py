@@ -51,6 +51,7 @@ def main():
     if not _HAS_FPYLLL:
         print("C24 LWE BKZ Ladder: skipped (fpylll not installed)")
         return
+    import sys
     q = 3329
     dims = ((20, 40),) if "--fast" in sys.argv else ((20, 40), (30, 60), (40, 80))
     for n, m in dims:
