@@ -117,3 +117,12 @@ def test_c14_to_c23_smoke():
     c22.main()
     c23.main()
     c25.main()
+
+
+def test_c24_to_c28_smoke():
+    import challenges.c24_lwe_bkz_ladder as c24
+    import challenges.c27_kocher_timing as c27
+    import challenges.c28_ecdsa_lcg_nonces as c28
+    c24.main()
+    c27.main()
+    c28.main()

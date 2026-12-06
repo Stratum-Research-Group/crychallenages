@@ -68,10 +68,10 @@ def main():
     fast = "--fast" in sys.argv
     if fast:
         import sympy
-        key_bits = 512
+        key_bits = 256
         e = 65537
-        p = sympy.randprime(1 << 255, 1 << 256)
-        q = sympy.randprime(1 << 255, 1 << 256)
+        p = sympy.randprime(1 << 127, 1 << 128)
+        q = sympy.randprime(1 << 127, 1 << 128)
         n = p * q
         d = pow(e, -1, (p - 1) * (q - 1))
     else:

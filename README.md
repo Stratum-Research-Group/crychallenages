@@ -151,6 +151,9 @@ python3 challenges/run_all.py
 | `C23` | `c23_e3_sig_forgery.py` | Bleichenbacher $e=3$ signature forgery (`20/20` lax, `0/20` strict) |
 | `C24` | `c24_lwe_bkz_ladder.py` | LWE primal uSVP `fpylll` BKZ-20 ladder (`n=20, 30, 40`) + noise control |
 | `C25` | `c25_sha1_space_probes.py` | Differential, $\mathbb{F}_2$ ANF degree, and Grover ($N=1024$) space probes |
+| `C26` | `c26_boneh_durfee.sage` | Boneh-Durfee small-$d$ ($d < N^{0.292}$) via Herrmann-May LLL + resultant ($\delta=0.27$, SageMath) |
+| `C27` | `c27_kocher_timing.py` | Kocher differential timing attack on variable-time modexp + constant-time `libcrypto_kernels.so` control |
+| `C28` | `c28_ecdsa_lcg_nonces.py` | ECDSA P-256 key recovery from 3 LCG-linked nonces via `fpylll` LLL + CSPRNG negative control |
 
 ---
 

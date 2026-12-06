@@ -61,9 +61,35 @@ def main():
         if recovered == d:
             ok += 1
 
+    # Negative control: CSPRNG nonces (secrets.randbelow)
+    import secrets
+    ctrl_ok = 0
+    for _ in range(trials):
+        sigs_c = []
+        for idx in range(3):
+            kc = secrets.randbelow(P256_N - 1) + 1
+            rc = ec.derive_private_key(kc, ec.SECP256R1()).public_key().public_numbers().x % P256_N
+            hc = int.from_bytes(hashlib.sha256(f"csprng-{idx}".encode()).digest(), "big") % P256_N
+            sc = (pow(kc, -1, P256_N) * (hc + rc * d)) % P256_N
+            sigs_c.append((rc, sc, hc))
+        (r0_c, s0_c, h0_c), (r1_c, s1_c, h1_c), (r2_c, s2_c, h2_c) = sigs_c
+        u0_c, t0_c2 = (pow(s0_c, -1, P256_N) * h0_c) % P256_N, (pow(s0_c, -1, P256_N) * r0_c) % P256_N
+        u1_c, t1_c2 = (pow(s1_c, -1, P256_N) * h1_c) % P256_N, (pow(s1_c, -1, P256_N) * r1_c) % P256_N
+        u2_c, t2_c2 = (pow(s2_c, -1, P256_N) * h2_c) % P256_N, (pow(s2_c, -1, P256_N) * r2_c) % P256_N
+        num_c = (a_lcg * (u1_c - u0_c) - (u2_c - u1_c)) % P256_N
+        den_c = ((t2_c2 - t1_c2) - a_lcg * (t1_c2 - t0_c2)) % P256_N
+        Lc = IntegerMatrix(2, 2)
+        Lc[0, 0] = P256_N
+        Lc[1, 0] = den_c
+        Lc[1, 1] = 1
+        LLL.reduction(Lc)
+        uc, vc = Lc[0, 0], Lc[0, 1]
+        if uc != 0 and (num_c * vc * pow(uc, -1, P256_N)) % P256_N == d:
+            ctrl_ok += 1
+
     ms = (time.perf_counter() - t0) * 1000
-    assert ok == trials
-    print(f"C28 ECDSA LCG Nonces (P-256, 3 sigs): {ok}/{trials} recovered ({ms:.1f} ms)")
+    assert ok == trials and ctrl_ok == 0
+    print(f"C28 ECDSA LCG Nonces (P-256, 3 sigs): {ok}/{trials} recovered, csprng_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":
