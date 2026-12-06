@@ -24,14 +24,14 @@ def sha1_1round_diff(trials: int = 200) -> float:
     return hw / trials
 
 
-def sha1_80round_diff(trials: int = 200) -> float:
+def measure_diff(hash_fn, trials: int = 200) -> float:
     rng = random.Random(2026)
     hw = 0
     for _ in range(trials):
         m1 = rng.randbytes(16)
         m2 = bytes([m1[0] ^ 1]) + m1[1:]
-        d1 = int.from_bytes(hashlib.sha1(m1).digest(), "big")
-        d2 = int.from_bytes(hashlib.sha1(m2).digest(), "big")
+        d1 = int.from_bytes(hash_fn(m1), "big")
+        d2 = int.from_bytes(hash_fn(m2), "big")
         hw += (d1 ^ d2).bit_count()
     return hw / trials
 
@@ -80,10 +80,9 @@ def sha1_anf_degree_probe() -> tuple[int, int]:
 def main():
     t0 = time.perf_counter()
     hw1 = sha1_1round_diff()
-    hw80 = sha1_80round_diff()
-    # Identity-hash negative control: 1-bit input flip produces exactly 1-bit output flip
-    hw_id = (0b10101100 ^ 0b10101101).bit_count()
-    assert hw_id == 1 and hw1 < 10.0 and 70.0 < hw80 < 90.0
+    hw80 = measure_diff(lambda m: hashlib.sha1(m).digest())
+    hw_id = measure_diff(lambda m: m)
+    assert hw_id == 1.0 and hw1 < 10.0 and 70.0 < hw80 < 90.0
     deg1, deg4 = sha1_anf_degree_probe()
     best, iters, prob = grover_10bit_sim(0b1010110011)
     _, _, prob_ctrl = grover_10bit_sim(0b1010110011, iters=0)
