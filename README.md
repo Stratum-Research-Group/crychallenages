@@ -156,5 +156,6 @@ python3 challenges/run_all.py
 
 ## Documentation & Metadata
 - [CRYPTO_KERNELS.md](CRYPTO_KERNELS.md) — C++20 & CUDA kernel architecture and benchmarks
+- [PCA_REPORT.md](PCA_REPORT.md) — Synthetic PCA & real `ASCAD.h5` side-channel evaluation report
 - [CHALLENGE_WEAKNESSES.md](CHALLENGE_WEAKNESSES.md) — Weaknesses & remediations for `C14`–`C24` and NIST curve seeds
 - [RESULTS.md](RESULTS.md) — Generated challenge suite results
