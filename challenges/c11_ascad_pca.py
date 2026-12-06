@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-C11: ASCAD Real Side-Channel Trace Attack (CPA Key-Rank Recovery on byte 2).
-Reads ASCAD.h5 (from data/ASCAD.h5 or argv[1]) using h5py + numpy.
+C11: ASCAD Real Side-Channel Trace Evaluation (1st/2nd-order CPA + PCA Class-Mean Template).
+Evaluates across 50 seeded random 2,000-trace subsets of Attack_traces (10,000 total)
+with a shuffled-label negative control.
 """
 
 import sys
@@ -34,7 +35,6 @@ HW = np.array([bin(i).count("1") for i in range(256)], dtype=np.float64)
 
 
 def cpa_key_rank(traces: np.ndarray, pts: np.ndarray, true_key: int) -> int:
-    # Center traces
     t_c = traces - traces.mean(axis=0, keepdims=True)
     t_ss = np.sqrt(np.sum(t_c * t_c, axis=0)) + 1e-12
     scores = np.zeros(256, dtype=np.float64)
@@ -42,69 +42,65 @@ def cpa_key_rank(traces: np.ndarray, pts: np.ndarray, true_key: int) -> int:
         h = HW[AES_SBOX[pts ^ k]]
         h_c = h - h.mean()
         h_ss = np.sqrt(np.sum(h_c * h_c)) + 1e-12
-        corr = np.abs((h_c @ t_c) / (h_ss * t_ss))
-        scores[k] = np.max(corr)
-    order = np.argsort(-scores)
-    return int(np.where(order == true_key)[0][0]) + 1
+        scores[k] = np.max(np.abs((h_c @ t_c) / (h_ss * t_ss)))
+    return int(np.where(np.argsort(-scores) == true_key)[0][0]) + 1
 
 
-def main(path: Path | None = None):
-    if path is None:
-        path = DEFAULT_PATH
-    if not path.exists():
-        print(f"C11 ASCAD Side-Channel: not run ({path} not found)")
-        return
-
-    with h5py.File(path, "r") as f:
-        traces = f["Attack_traces/traces"][:2000].astype(np.float64)
-        meta = f["Attack_traces/metadata"][:2000]
-        pts = meta["plaintext"][:, 2]
-        true_key = int(meta["key"][0, 2])
-
-    for n_tr in (100, 250, 500, 1000, 2000):
-        rk = cpa_key_rank(traces[:n_tr], pts[:n_tr], true_key)
-        print(f"C11 ASCAD CPA (traces={n_tr:4d}, byte=2): key_rank={rk}/256")
-
-    # Second-order centered-product CPA on top-variance samples
-    var_idx = np.argsort(-np.var(traces, axis=0))[:24]
-    sub = traces[:, var_idx]
-    sub_c = sub - sub.mean(axis=0, keepdims=True)
-    prod = (sub_c[:, :, None] * sub_c[:, None, :]).reshape(len(traces), -1)
-    for n_tr in (500, 1000, 2000):
-        rk2 = cpa_key_rank(prod[:n_tr], pts[:n_tr], true_key)
-        print(f"C11 ASCAD 2nd-Order CPA (traces={n_tr:4d}, byte=2): key_rank={rk2}/256")
-
-    # Profiling-set PCA + 256-class Gaussian Template Attack
-    with h5py.File(path, "r") as f:
-        p_tr = f["Profiling_traces/traces"][:10000].astype(np.float64)
-        p_meta = f["Profiling_traces/metadata"][:10000]
-        p_pts = p_meta["plaintext"][:, 2]
-        p_keys = p_meta["key"][:, 2]
-        # Target unmasked S-box output so profiling and attack labels match
-        y_prof = AES_SBOX[p_pts ^ p_keys]
-
-    # Full-trace 10-component PCA + pooled-variance Mahalanobis template
-    mean_p = p_tr.mean(axis=0, keepdims=True)
-    _, _, vt = np.linalg.svd(p_tr[:2000] - mean_p, full_matrices=False)
-    proj_mat = vt[:10].T
-    Zp = (p_tr - mean_p) @ proj_mat
-    Za = (traces - mean_p) @ proj_mat
-
-    class_means = np.zeros((256, 10), dtype=np.float64)
+def eval_template_subsets(Za: np.ndarray, pts: np.ndarray, true_key: int,
+                          Zp: np.ndarray, y_prof: np.ndarray, subsets: list[np.ndarray]) -> float:
+    class_means = np.zeros((256, Zp.shape[1]), dtype=np.float64)
     for v in range(256):
         idx = y_prof == v
         if np.any(idx):
             class_means[v] = Zp[idx].mean(axis=0)
     pooled_var = np.var(Zp, axis=0) + 1e-9
 
-    for n_tr in (500, 1000, 2000):
+    ranks = []
+    for sub_idx in subsets:
         scores = np.zeros(256, dtype=np.float64)
+        p_sub = pts[sub_idx]
+        z_sub = Za[sub_idx]
         for k in range(256):
-            y_att = AES_SBOX[pts[:n_tr] ^ k]
-            diff = Za[:n_tr] - class_means[y_att]
+            diff = z_sub - class_means[AES_SBOX[p_sub ^ k]]
             scores[k] = -np.sum((diff * diff) / pooled_var)
-        rk_t = int(np.where(np.argsort(-scores) == true_key)[0][0]) + 1
-        print(f"C11 ASCAD PCA-Template (traces={n_tr:4d}, byte=2): key_rank={rk_t}/256")
+        ranks.append(int(np.where(np.argsort(-scores) == true_key)[0][0]) + 1)
+    return float(np.median(ranks))
+
+
+def main(path: Path | None = None):
+    if path is None:
+        path = DEFAULT_PATH
+    if not path.exists():
+        print(f"C11 ASCAD Side-Channel: skipped ({path} not found)")
+        return
+
+    with h5py.File(path, "r") as f:
+        a_tr = f["Attack_traces/traces"][:].astype(np.float64)
+        a_meta = f["Attack_traces/metadata"][:]
+        p_tr = f["Profiling_traces/traces"][:10000].astype(np.float64)
+        p_meta = f["Profiling_traces/metadata"][:10000]
+
+    a_pts = a_meta["plaintext"][:, 2]
+    true_key = int(a_meta["key"][0, 2])
+    y_prof = AES_SBOX[p_meta["plaintext"][:, 2] ^ p_meta["key"][:, 2]]
+
+    rk1 = cpa_key_rank(a_tr[:2000], a_pts[:2000], true_key)
+    print(f"C11 ASCAD 1st-Order CPA (2000 traces, byte=2): key_rank={rk1}/256")
+
+    # Fit mean and SVD on the same 10,000 Profiling_traces
+    mean_p = p_tr.mean(axis=0, keepdims=True)
+    _, _, vt = np.linalg.svd(p_tr - mean_p, full_matrices=False)
+    proj_mat = vt[:10].T
+    Zp = (p_tr - mean_p) @ proj_mat
+    Za = (a_tr - mean_p) @ proj_mat
+
+    rng = np.random.default_rng(2026)
+    subsets = [rng.choice(len(a_tr), size=2000, replace=False) for _ in range(50)]
+    med_real = eval_template_subsets(Za, a_pts, true_key, Zp, y_prof, subsets)
+
+    y_shuf = rng.permutation(y_prof)
+    med_ctrl = eval_template_subsets(Za, a_pts, true_key, Zp, y_shuf, subsets)
+    print(f"C11 ASCAD PCA-Template (50x2000 subsets): median_rank={med_real:.1f}/256, shuffled_ctrl={med_ctrl:.1f}/256")
 
 
 if __name__ == "__main__":

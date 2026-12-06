@@ -117,7 +117,7 @@ python3 challenges/run_all.py
 | `C1` (RSA-896), `C2A` (RSA-250) | Published factor verification | Checks `p*q == N` + 40-round Miller-Rabin (not a factoring run) |
 | `C2B`, `C3`, `C4`, `C5`, `C6`, `C7`, `C8`, `C9`, `C10`, `C12` | Seeded local challenges | Reproducible local keys/faults/oracles; see [RESULTS.md](RESULTS.md) |
 | `C13` (ML-KEM / ML-DSA) | ACVP vector length check | Checks `ek/dk/pk/sk` byte lengths & `tcId` against `a/` |
-| `C11` (ASCAD) | Real-trace CPA & PCA-Template | On `data/ASCAD.h5` (disjoint profiling/attack): 1st-order CPA stays near random (masked), while 10-component PCA-Template reaches `key_rank=3/256` at 2,000 traces |
+| `C11` (ASCAD) | Real-trace CPA & PCA-Template | On `data/ASCAD.h5` (50x2,000 subsets): 1st-order CPA and class-mean PCA-Template both stay near random (~`98–128/256` median) on masked traces |
 
 ---
 
@@ -136,7 +136,7 @@ python3 challenges/run_all.py
 | `C8` | `c8_hastad_broadcast.py` | Hastad $e=3$ CRT broadcast (`200/200`) + RSA-OAEP control |
 | `C9` | `c9_crt_fault.py` | Bellcore 2048-bit CRT fault (`1000/1000`) + verify-before-release control |
 | `C10` | `c10_bleichenbacher.py` | Bleichenbacher 1998 PKCS#1 v1.5 padding oracle (1024-bit) |
-| `C11` | `c11_ascad_pca.py` | Real `ASCAD.h5` 1st/2nd-order CPA + PCA-Template (`rank=3/256`) |
+| `C11` | `c11_ascad_pca.py` | Real `ASCAD.h5` 1st-order CPA + 50-subset PCA-Template + shuffled control |
 | `C12` | `c12_shor_and_resources.py` | Shor QFT simulator (`N=15, 21, 35`) + RSA-2048 resource estimate |
 | `C13` | `c13_pqc_acvp.py` | FIPS 203 ML-KEM & FIPS 204 ML-DSA ACVP vector checks |
 | `C14` | `c14_common_modulus.py` | RSA common-modulus Extended GCD (`200/200`) |
