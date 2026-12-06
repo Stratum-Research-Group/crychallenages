@@ -27,7 +27,7 @@ Crymeariver is designed around four core engineering principles:
 3. **Bare-Metal & GPU Acceleration:**  
    Compute-intensive primitives—Montgomery CIOS modular exponentiation (`__uint128_t`), OpenMP + SIMD bucketed line-sieving, P-384 Jacobian arithmetic, and batched constant-time `pow_mod`—are implemented in standalone C++20 and CUDA (`sm_120`) with Python `ctypes` bindings.
 4. **Defense-in-Depth & PQC Verification:**  
-   Attack modules are paired with hardening reference implementations (RFC 6979 deterministic nonces, post-sign CRT verification, RSA-OAEP, low-$s$ canonicalization) and NIST ACVP vector checks for ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205).
+   Attack modules are paired with hardening reference implementations (RFC 6979 deterministic nonces, post-sign CRT verification, RSA-OAEP, low-$s$ canonicalization) and NIST ACVP vector length checks for ML-KEM (FIPS 203) and ML-DSA (FIPS 204) in `C13`.
 
 ---
 
