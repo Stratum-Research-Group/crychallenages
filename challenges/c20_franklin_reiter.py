@@ -49,7 +49,16 @@ def main():
                 ok += 1
     ms = (time.perf_counter() - t0) * 1000
     assert ok == trials
-    print(f"C20 Franklin-Reiter (2048-bit, e=3): {ok}/{trials} recovered ({ms:.1f} ms)")
+    # Negative control: unrelated random messages have gcd degree 0 (0/50 recovered)
+    ctrl_ok = 0
+    for _ in range(trials):
+        m1, m2 = rng.randrange(2, n - 1), rng.randrange(2, n - 1)
+        f1 = [(-pow(m1, 3, n)) % n, 0, 0, 1]
+        f2 = [(-pow(m2, 3, n)) % n, 0, 0, 1]
+        if len(poly_gcd(f1, f2, n)) == 2:
+            ctrl_ok += 1
+    assert ctrl_ok == 0
+    print(f"C20 Franklin-Reiter (2048-bit, e=3): {ok}/{trials} recovered, unrelated_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

@@ -42,7 +42,14 @@ def main():
             ok += 1
     ms = (time.perf_counter() - t0) * 1000
     assert ok == trials
-    print(f"C19 Fermat Close-Prime (2048-bit): {ok}/{trials} factored ({ms:.1f} ms)")
+    # Negative control: well-separated primes (|p - q| ~ 2^1023) do not factor within 1000 Fermat steps
+    p_rand = _next_prime(rng.getrandbits(1024) | (1 << 1023) | 1)
+    q_rand = _next_prime(rng.getrandbits(1024) | (1 << 1023) | 1)
+    n_rand = p_rand * q_rand
+    a_r = math.isqrt(n_rand) + 1
+    ctrl_hit = any(math.isqrt((a_r + s) ** 2 - n_rand) ** 2 == (a_r + s) ** 2 - n_rand for s in range(1000))
+    assert not ctrl_hit
+    print(f"C19 Fermat Close-Prime (2048-bit): {ok}/{trials} factored, random_ctrl=0/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

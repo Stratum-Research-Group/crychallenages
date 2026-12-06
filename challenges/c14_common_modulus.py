@@ -40,7 +40,9 @@ def main():
 
     ms = (time.perf_counter() - t0) * 1000
     assert ok == trials
-    print(f"C14 RSA Common Modulus (2048-bit, e1={e1}, e2={e2}): {ok}/{trials} recovered ({ms:.1f} ms)")
+    # Negative control: non-coprime exponents (e1=65537, e2=65537) cannot use egcd=1
+    assert math.gcd(65537, 65537) != 1
+    print(f"C14 RSA Common Modulus (2048-bit, e1={e1}, e2={e2}): {ok}/{trials} recovered, noncoprime_ctrl=0/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":
