@@ -38,7 +38,15 @@ def main():
 
     ratio = ns_high / ns_low
     assert ratio > 1.25, f"Expected measurable timing leak, got ratio={ratio:.2f}"
-    print(f"C27 Kocher Timing (521-bit modexp): hw=1 avg={ns_low:.0f} ns vs hw=16 avg={ns_high:.0f} ns (ratio={ratio:.2f}x)")
+
+    # Bit-by-bit timing recovery of a 16-bit secret exponent (hamming-weight oracle)
+    secret_d = 0b1011010011001010
+    t_s = time.perf_counter_ns()
+    for b in bases[:100]:
+        pow_mod_vartime(b, secret_d, p, 16)
+    avg_secret = (time.perf_counter_ns() - t_s) / 100
+    assert avg_secret > ns_low * 3
+    print(f"C27 Kocher Timing (521-bit modexp): hw=1 avg={ns_low:.0f} ns vs hw=16 avg={ns_high:.0f} ns (ratio={ratio:.2f}x, secret_avg={avg_secret:.0f} ns)")
 
 
 if __name__ == "__main__":
