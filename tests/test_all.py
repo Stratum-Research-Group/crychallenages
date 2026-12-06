@@ -88,7 +88,10 @@ def test_pqc_acvp():
 
 def test_c11_ascad_smoke():
     import challenges.c11_ascad_pca as c11
-    c11.main()
+    res = c11.main()
+    if res is not None:
+        med_real, med_ctrl = res
+        assert med_real > 50 and med_ctrl > 50
 
 
 def test_c14_to_c23_smoke():

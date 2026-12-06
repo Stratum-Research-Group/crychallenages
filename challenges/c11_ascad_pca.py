@@ -101,6 +101,7 @@ def main(path: Path | None = None):
     y_shuf = rng.permutation(y_prof)
     med_ctrl = eval_template_subsets(Za, a_pts, true_key, Zp, y_shuf, subsets)
     print(f"C11 ASCAD PCA-Template (50x2000 subsets): median_rank={med_real:.1f}/256, shuffled_ctrl={med_ctrl:.1f}/256")
+    return med_real, med_ctrl
 
 
 if __name__ == "__main__":
