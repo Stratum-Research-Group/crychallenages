@@ -49,14 +49,42 @@ def grover_10bit_sim(target_bits: int = 0b1010110011) -> tuple[int, int]:
     return best, iters
 
 
+def anf_degree(truth_table: list[int], n_vars: int) -> int:
+    """Compute Algebraic Normal Form (ANF) degree over GF(2) via Mobius transform."""
+    a = list(truth_table)
+    for i in range(n_vars):
+        step = 1 << i
+        for j in range(0, 1 << n_vars, 2 * step):
+            for k in range(step):
+                a[j + k + step] ^= a[j + k]
+    return max((idx.bit_count() for idx, coef in enumerate(a) if coef), default=0)
+
+
+def sha1_anf_degree_probe() -> tuple[int, int]:
+    """Compare ANF degree of 1-round vs 4-round 8-bit ARX carry/Ch mixing."""
+    n_vars = 8
+    tt1, tt4 = [], []
+    for x in range(1 << n_vars):
+        # 1-round: (x + 0x5A) ^ ((x & 0x3C) | (~x & 0xC3))
+        v1 = ((x + 0x5A) & 0xFF) ^ ((x & 0x3C) | ((~x) & 0xC3))
+        tt1.append((v1 >> 7) & 1)
+        # 4-round iterated ARX
+        v = x
+        for r in range(4):
+            v = (((v << 3) | (v >> 5)) + ((v & 0x3C) ^ 0x5A) + r) & 0xFF
+        tt4.append((v >> 7) & 1)
+    return anf_degree(tt1, n_vars), anf_degree(tt4, n_vars)
+
+
 def main():
     t0 = time.perf_counter()
     hw1 = sha1_1round_diff()
     hw80 = sha1_80round_diff()
+    deg1, deg4 = sha1_anf_degree_probe()
     best, iters = grover_10bit_sim(0b1010110011)
     assert best == 0b1010110011
     ms = (time.perf_counter() - t0) * 1000
-    print(f"C25 Space Probes: 1-round diff={hw1:.1f}/32 bits | 80-round diff={hw80:.1f}/160 bits | Grover(N=1024) found in {iters} iters ({ms:.1f} ms)")
+    print(f"C25 Space Probes: diff(1r={hw1:.1f}/32, 80r={hw80:.1f}/160) | ANF deg(1r={deg1}, 4r={deg4}/8) | Grover(N=1024)={iters} iters ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":
