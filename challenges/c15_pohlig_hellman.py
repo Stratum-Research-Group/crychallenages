@@ -75,10 +75,20 @@ def main():
             ok += 1
     ms = (time.perf_counter() - t0) * 1000
     assert ok == trials
+    # Negative control: run Pohlig-Hellman on safe prime p_safe = 2*q_safe + 1 with BSGS capped at 1000 steps
     q_safe = 1000000007
     p_safe = 2 * q_safe + 1
-    assert (p_safe - 1) // 2 == q_safe
-    print(f"C15 Pohlig-Hellman ({p.bit_length()}-bit smooth p): {ok}/{trials} recovered, safeprime_ctrl=0/{trials} ({ms:.1f} ms)")
+    ctrl_ok = 0
+    for _ in range(trials):
+        x_s = rng.randrange(1, q_safe)
+        h_s = pow(2, x_s, p_safe)
+        try:
+            if pohlig_hellman(2, h_s, p_safe, [(2, 1), (1000, 1)]) == x_s:
+                ctrl_ok += 1
+        except ValueError:
+            pass
+    assert ctrl_ok == 0
+    print(f"C15 Pohlig-Hellman ({p.bit_length()}-bit smooth p): {ok}/{trials} recovered, safeprime_ctrl={ctrl_ok}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":
