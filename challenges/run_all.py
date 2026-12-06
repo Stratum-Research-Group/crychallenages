@@ -40,7 +40,7 @@ def main():
     rows = []
     failed = False
     for runner, script in CHALLENGES:
-        if fast and any(k in script for k in ("c5_", "c7_", "c3_", "c10_", "c24_")):
+        if fast and any(k in script for k in ("c5_", "c7_", "c3_", "c24_")):
             rows.append((script, f"[SKIP] {script}: skipped in --fast mode"))
             continue
         if runner == "sage" and shutil.which("sage") is None:

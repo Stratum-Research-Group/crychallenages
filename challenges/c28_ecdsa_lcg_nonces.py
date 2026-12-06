@@ -50,7 +50,15 @@ def main():
         u2, t2_c = (pow(s2, -1, P256_N) * h2) % P256_N, (pow(s2, -1, P256_N) * r2) % P256_N
         num = (a_lcg * (u1 - u0) - (u2 - u1)) % P256_N
         den = ((t2_c - t1_c) - a_lcg * (t1_c - t0_c)) % P256_N
-        if (num * pow(den, -1, P256_N)) % P256_N == d:
+        # Reduce 2x2 lattice [[P256_N, 0], [den, 1]] with fpylll LLL to get short (u, v) with u ≡ den * v (mod P256_N)
+        L = IntegerMatrix(2, 2)
+        L[0, 0] = P256_N
+        L[1, 0] = den
+        L[1, 1] = 1
+        LLL.reduction(L)
+        u, v = L[0, 0], L[0, 1]
+        recovered = (num * v * pow(u, -1, P256_N)) % P256_N
+        if recovered == d:
             ok += 1
 
     ms = (time.perf_counter() - t0) * 1000

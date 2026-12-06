@@ -1,3 +1,4 @@
+cysignals==1.13.1
 fpylll==0.6.4
 kyber-py==1.2.0
 dilithium-py==1.4.0

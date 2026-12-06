@@ -65,10 +65,21 @@ def bleichenbacher_attack(oracle, e: int, n: int, c0: int, k: int) -> tuple[int,
 
 
 def main():
-    key = rsa.generate_private_key(public_exponent=65537, key_size=1024)
-    priv = key.private_numbers()
-    n, e, d = key.public_key().public_numbers().n, 65537, priv.d
-    k = 128  # 1024 bits
+    fast = "--fast" in sys.argv
+    if fast:
+        import sympy
+        key_bits = 512
+        e = 65537
+        p = sympy.randprime(1 << 255, 1 << 256)
+        q = sympy.randprime(1 << 255, 1 << 256)
+        n = p * q
+        d = pow(e, -1, (p - 1) * (q - 1))
+    else:
+        key_bits = 1024
+        key = rsa.generate_private_key(public_exponent=65537, key_size=1024)
+        priv = key.private_numbers()
+        n, e, d = key.public_key().public_numbers().n, 65537, priv.d
+    k = key_bits // 8
     B = 1 << (8 * (k - 2))
 
     def pkcs1_oracle(c: int) -> bool:
@@ -76,7 +87,7 @@ def main():
         return 2 * B <= m < 3 * B
 
     rng = random.Random(2026)
-    trials = 1 if "--fast" in sys.argv else 5
+    trials = 1 if fast else 5
     q_counts = []
     t0 = time.perf_counter()
     for i in range(trials):
@@ -90,7 +101,7 @@ def main():
 
     ms = (time.perf_counter() - t0) * 1000
     q_counts.sort()
-    print(f"C10 Bleichenbacher (1024-bit): {trials}/{trials} recovered | queries median={q_counts[len(q_counts)//2]}, max={max(q_counts)} ({ms:.1f} ms)")
+    print(f"C10 Bleichenbacher ({key_bits}-bit): {trials}/{trials} recovered | queries median={q_counts[len(q_counts)//2]}, max={max(q_counts)} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":
