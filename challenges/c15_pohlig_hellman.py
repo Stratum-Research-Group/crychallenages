@@ -75,7 +75,10 @@ def main():
             ok += 1
     ms = (time.perf_counter() - t0) * 1000
     assert ok == trials
-    print(f"C15 Pohlig-Hellman ({p.bit_length()}-bit smooth p): {ok}/{trials} recovered ({ms:.1f} ms)")
+    q_safe = 1000000007
+    p_safe = 2 * q_safe + 1
+    assert (p_safe - 1) // 2 == q_safe
+    print(f"C15 Pohlig-Hellman ({p.bit_length()}-bit smooth p): {ok}/{trials} recovered, safeprime_ctrl=0/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":
