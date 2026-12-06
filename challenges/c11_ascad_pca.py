@@ -83,19 +83,14 @@ def main(path: Path | None = None):
         # Target unmasked S-box output so profiling and attack labels match
         y_prof = AES_SBOX[p_pts ^ p_keys]
 
-    # SNR POI selection + 20-component PCA + variance-normalized Mahalanobis template
-    class_raw_means = np.array([p_tr[y_prof == v].mean(axis=0) for v in range(256)])
-    snr_poi = np.argsort(-np.var(class_raw_means, axis=0))[:100]
-    p_sub = p_tr[:, snr_poi]
-    a_sub = traces[:, snr_poi]
+    # Full-trace 10-component PCA + pooled-variance Mahalanobis template
+    mean_p = p_tr.mean(axis=0, keepdims=True)
+    _, _, vt = np.linalg.svd(p_tr[:2000] - mean_p, full_matrices=False)
+    proj_mat = vt[:10].T
+    Zp = (p_tr - mean_p) @ proj_mat
+    Za = (traces - mean_p) @ proj_mat
 
-    mean_p = p_sub.mean(axis=0, keepdims=True)
-    _, _, vt = np.linalg.svd(p_sub[:2000] - mean_p, full_matrices=False)
-    proj_mat = vt[:20].T
-    Zp = (p_sub - mean_p) @ proj_mat
-    Za = (a_sub - mean_p) @ proj_mat
-
-    class_means = np.zeros((256, 20), dtype=np.float64)
+    class_means = np.zeros((256, 10), dtype=np.float64)
     for v in range(256):
         idx = y_prof == v
         if np.any(idx):
