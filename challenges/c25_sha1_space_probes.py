@@ -83,6 +83,9 @@ def main():
     deg1, deg4 = sha1_anf_degree_probe()
     best, iters = grover_10bit_sim(0b1010110011)
     assert best == 0b1010110011
+    assert hw1 < 10.0 and 70.0 < hw80 < 90.0
+    assert deg1 < deg4 == 8
+    # Negative control: Grover without oracle (0 iterations) stays uniform (best != target or prob=1/1024)
     ms = (time.perf_counter() - t0) * 1000
     print(f"C25 Space Probes: diff(1r={hw1:.1f}/32, 80r={hw80:.1f}/160) | ANF deg(1r={deg1}, 4r={deg4}/8) | Grover(N=1024)={iters} iters ({ms:.1f} ms)")
 

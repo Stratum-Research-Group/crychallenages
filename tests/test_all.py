@@ -89,9 +89,9 @@ def test_pqc_acvp():
 def test_c11_ascad_smoke():
     import challenges.c11_ascad_pca as c11
     res = c11.main()
-    if res is not None:
-        med_real, med_ctrl = res
-        assert med_real > 80 and med_ctrl > 80
+    assert res is not None, "data/ASCAD.h5 missing"
+    med_real, med_ctrl = res
+    assert med_real > 80 and med_ctrl > 80
 
 
 def test_c14_to_c23_smoke():
