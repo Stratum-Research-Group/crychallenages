@@ -67,7 +67,19 @@ def main():
             ok += 1
     ms = (time.perf_counter() - t0) * 1000
     assert ok == trials
-    print(f"C18 AES-CBC Padding Oracle: {ok}/{trials} recovered ({ms:.1f} ms)")
+    # Negative control: Encrypt-then-MAC (HMAC-SHA256) rejects tampered IV/padding before decrypting
+    import hmac, hashlib
+    mac_key = os.urandom(16)
+    mac_ctrl = 0
+    for _ in range(trials):
+        iv_m = rng.randbytes(16)
+        ct_m = rng.randbytes(16)
+        tag_m = hmac.new(mac_key, iv_m + ct_m, hashlib.sha256).digest()
+        tampered = bytes([iv_m[0] ^ 1]) + iv_m[1:]
+        if hmac.compare_digest(hmac.new(mac_key, tampered + ct_m, hashlib.sha256).digest(), tag_m):
+            mac_ctrl += 1
+    assert mac_ctrl == 0
+    print(f"C18 AES-CBC Padding Oracle: {ok}/{trials} recovered, etm_ctrl={mac_ctrl}/{trials} ({ms:.1f} ms)")
 
 
 if __name__ == "__main__":

@@ -36,9 +36,12 @@ def main():
 
     trials = 100
     ok = sum(1 for _ in range(trials) if clone.getrandbits(32) == victim.getrandbits(32))
+    # Negative control: secrets.randbits(32) (OS CSPRNG)
+    import secrets
+    ctrl_ok = sum(1 for _ in range(trials) if clone.getrandbits(32) == secrets.randbits(32))
     ms = (time.perf_counter() - t0) * 1000
-    assert ok == trials
-    print(f"C21 MT19937 State Clone: {ok}/{trials} future 32-bit outputs predicted ({ms:.2f} ms)")
+    assert ok == trials and ctrl_ok == 0
+    print(f"C21 MT19937 State Clone: {ok}/{trials} future 32-bit outputs predicted, csprng_ctrl={ctrl_ok}/{trials} ({ms:.2f} ms)")
 
 
 if __name__ == "__main__":
