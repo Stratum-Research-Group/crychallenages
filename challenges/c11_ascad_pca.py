@@ -83,27 +83,31 @@ def main(path: Path | None = None):
         # Target unmasked S-box output so profiling and attack labels match
         y_prof = AES_SBOX[p_pts ^ p_keys]
 
-    # PCA projection (top 10 components) on profiling traces
-    mean_p = p_tr.mean(axis=0, keepdims=True)
-    _, _, vt = np.linalg.svd(p_tr[:2000] - mean_p, full_matrices=False)
-    proj_mat = vt[:10].T
-    Zp = (p_tr - mean_p) @ proj_mat
-    Za = (traces - mean_p) @ proj_mat
+    # SNR POI selection + 20-component PCA + variance-normalized Mahalanobis template
+    class_raw_means = np.array([p_tr[y_prof == v].mean(axis=0) for v in range(256)])
+    snr_poi = np.argsort(-np.var(class_raw_means, axis=0))[:100]
+    p_sub = p_tr[:, snr_poi]
+    a_sub = traces[:, snr_poi]
 
-    # Build 256 class means
-    class_means = np.zeros((256, 10), dtype=np.float64)
+    mean_p = p_sub.mean(axis=0, keepdims=True)
+    _, _, vt = np.linalg.svd(p_sub[:2000] - mean_p, full_matrices=False)
+    proj_mat = vt[:20].T
+    Zp = (p_sub - mean_p) @ proj_mat
+    Za = (a_sub - mean_p) @ proj_mat
+
+    class_means = np.zeros((256, 20), dtype=np.float64)
     for v in range(256):
         idx = y_prof == v
         if np.any(idx):
             class_means[v] = Zp[idx].mean(axis=0)
+    pooled_var = np.var(Zp, axis=0) + 1e-9
 
-    # Evaluate template log-likelihood on Attack_traces
     for n_tr in (500, 1000, 2000):
         scores = np.zeros(256, dtype=np.float64)
         for k in range(256):
             y_att = AES_SBOX[pts[:n_tr] ^ k]
             diff = Za[:n_tr] - class_means[y_att]
-            scores[k] = -np.sum(diff * diff)
+            scores[k] = -np.sum((diff * diff) / pooled_var)
         rk_t = int(np.where(np.argsort(-scores) == true_key)[0][0]) + 1
         print(f"C11 ASCAD PCA-Template (traces={n_tr:4d}, byte=2): key_rank={rk_t}/256")
 
