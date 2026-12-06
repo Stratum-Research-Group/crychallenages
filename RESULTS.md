@@ -1,6 +1,6 @@
 # Proper Challenges Results
 
-Generated automatically by `challenges/run_all.py`.
+Generated automatically by `challenges/run_all.py`. Note: `C13` runs against local `a/` ACVP vectors (skipped on a clean clone without `a/`).
 
 | Script | Observed Output |
 | :--- | :--- |
